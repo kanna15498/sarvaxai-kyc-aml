@@ -1,0 +1,3199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sarvaxa AI — KYC &amp; AML Preparation Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       SARVAXA AI — LIGHT MODE DESIGN TOKENS
+       ========================================================================== */
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-soft: #F1F5F9;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+
+      /* Text Hierarchy */
+      --text-primary: #0F172A;
+      --text-body: #334155;
+      --text-muted: #64748B;
+
+      /* Sarvaxa AI Brand Accents */
+      --indigo: #4F46E5;
+      --indigo-light: #6366F1;
+      --cyan: #0891B2;
+      --cyan-light: #06B6D4;
+      --brand-gradient: linear-gradient(135deg, #4F46E5 0%, #06B6D4 100%);
+      --brand-gradient-hover: linear-gradient(135deg, #4338CA 0%, #0891B2 100%);
+
+      /* Accessible Light-Mode Semantic Colors */
+      --emerald-text: #047857;
+      --emerald-bg: #ECFDF5;
+      --emerald-border: #A7F3D0;
+
+      --amber-text: #B45309;
+      --amber-bg: #FFFBEB;
+      --amber-border: #FDE68A;
+
+      --rose-text: #BE123C;
+      --rose-bg: #FFF1F2;
+      --rose-border: #FECDD3;
+
+      --indigo-bg: #EEF2FF;
+      --indigo-border: #C7D2FE;
+
+      /* Shadows & Radii */
+      --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.05), 0 8px 24px rgba(15, 23, 42, 0.04);
+      --shadow-hover: 0 4px 12px rgba(15, 23, 42, 0.06), 0 16px 32px rgba(79, 70, 229, 0.08);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+
+      /* Theme-Adaptive Surfaces */
+      --wordmark-color: #001B5E;
+      --grid-line: rgba(15, 23, 42, 0.04);
+      --header-bg: rgba(255, 255, 255, 0.9);
+      --footer-bg: rgba(255, 255, 255, 0.65);
+      --table-hover: #F8FAFC;
+      --modal-backdrop: rgba(15, 23, 42, 0.45);
+    }
+
+    /* ==========================================================================
+       SARVAXA AI — DARK MODE DESIGN TOKENS
+       ========================================================================== */
+    [data-theme="dark"] {
+      --bg: #070B14;
+      --surface: #0F172A;
+      --surface-soft: #111827;
+      --border: #1E293B;
+      --border-strong: #334155;
+
+      /* Text Hierarchy */
+      --text-primary: #F8FAFC;
+      --text-body: #CBD5E1;
+      --text-muted: #94A3B8;
+
+      /* Sarvaxa AI Brand Accents */
+      --indigo: #6366F1;
+      --indigo-light: #818CF8;
+      --cyan: #06B6D4;
+      --cyan-light: #22D3EE;
+      --brand-gradient: linear-gradient(135deg, #6366F1 0%, #06B6D4 100%);
+      --brand-gradient-hover: linear-gradient(135deg, #4F46E5 0%, #0891B2 100%);
+
+      /* Accessible Dark-Mode Semantic Colors */
+      --emerald-text: #34D399;
+      --emerald-bg: rgba(16, 185, 129, 0.14);
+      --emerald-border: rgba(16, 185, 129, 0.35);
+
+      --amber-text: #FBBF24;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(245, 158, 11, 0.35);
+
+      --rose-text: #FB7185;
+      --rose-bg: rgba(244, 63, 94, 0.14);
+      --rose-border: rgba(244, 63, 94, 0.35);
+
+      --indigo-bg: rgba(99, 102, 241, 0.14);
+      --indigo-border: rgba(99, 102, 241, 0.35);
+
+      /* Shadows */
+      --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.3);
+      --shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.5), 0 16px 32px rgba(99, 102, 241, 0.18);
+
+      /* Theme-Adaptive Surfaces */
+      --wordmark-color: #F8FAFC;
+      --grid-line: rgba(148, 163, 184, 0.06);
+      --header-bg: rgba(7, 11, 20, 0.88);
+      --footer-bg: rgba(15, 23, 42, 0.65);
+      --table-hover: #131C31;
+      --modal-backdrop: rgba(2, 6, 23, 0.72);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-body);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Subtle Enterprise Grid Overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Soft Top Ambient Wash */
+    body::after {
+      content: '';
+      position: fixed;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 960px;
+      height: 440px;
+      background: radial-gradient(ellipse at center, rgba(79, 70, 229, 0.08) 0%, rgba(6, 182, 212, 0.05) 45%, transparent 72%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ==========================================================================
+       STICKY TOP NAVBAR & REDESIGNED SARVAXA AI LOGO
+       ========================================================================== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--header-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+      text-decoration: none;
+    }
+
+    .brand-logo-svg {
+      width: 48px;
+      height: 36px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 6px rgba(0, 27, 94, 0.14));
+      transition: transform 0.2s ease;
+    }
+
+    .brand:hover .brand-logo-svg {
+      transform: scale(1.04);
+    }
+
+    .brand-wordmark-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-wordmark {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--wordmark-color);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      line-height: 1;
+      transition: color 0.2s ease;
+    }
+
+    .brand-ai-svg {
+      height: 17px;
+      width: auto;
+      display: block;
+      transform: translateY(-0.5px);
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 20px;
+      background: var(--border-strong);
+    }
+
+    .brand-subtitle {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: -0.01em;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    /* Dark / Light Mode Toggle Button */
+    .theme-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .theme-toggle-btn:hover {
+      border-color: var(--indigo);
+      color: var(--indigo);
+      transform: translateY(-1px);
+    }
+
+    .theme-toggle-btn svg {
+      flex-shrink: 0;
+    }
+
+    /* Header Right Controls (Study Status) */
+    .header-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .hdr-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-body);
+    }
+
+    .hdr-pill.easy { background: var(--emerald-bg); border-color: var(--emerald-border); color: var(--emerald-text); }
+    .hdr-pill.medium { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber-text); }
+    .hdr-pill.hard { background: var(--rose-bg); border-color: var(--rose-border); color: var(--rose-text); }
+
+    .hdr-score-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .hdr-score-pill strong {
+      color: var(--indigo);
+      font-weight: 700;
+    }
+
+    .header-progress-track {
+      width: 100%;
+      height: 3px;
+      background: var(--surface-soft);
+      overflow: hidden;
+      display: none;
+    }
+
+    .header-progress-track.active {
+      display: block;
+    }
+
+    .header-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--brand-gradient);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ==========================================================================
+       SCREEN MANAGEMENT
+       ========================================================================== */
+    .screen {
+      display: none;
+      width: 100%;
+      flex: 1;
+    }
+
+    .screen.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ==========================================================================
+       SCREEN 1: HOME (#home)
+       ========================================================================== */
+    #home {
+      align-items: center;
+      padding: 52px 24px 72px;
+    }
+
+    .home-wrap {
+      max-width: 1120px;
+      width: 100%;
+    }
+
+    .hero {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 44px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--indigo-bg);
+      border: 1px solid var(--indigo-border);
+      color: var(--indigo);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(34px, 5vw, 56px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      margin-bottom: 18px;
+    }
+
+    .hero-title .editorial {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-weight: 400;
+      font-style: italic;
+      font-size: 1.12em;
+      background: var(--brand-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      padding-right: 4px;
+    }
+
+    .hero-sub {
+      font-size: 16.5px;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 28px;
+    }
+
+    .hero-stats {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .hero-stat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    .hero-stat-chip svg {
+      color: var(--indigo);
+    }
+
+    /* Difficulty Cards Grid */
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .tier-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .tier-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+    }
+
+    .tier-card.easy::before { background: linear-gradient(90deg, #10B981, #06B6D4); }
+    .tier-card.medium::before { background: linear-gradient(90deg, #F59E0B, #4F46E5); }
+    .tier-card.hard::before { background: linear-gradient(90deg, #E11D48, #4F46E5); }
+
+    .tier-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--border-strong);
+    }
+
+    .tier-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .tier-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .tier-card.easy .tier-badge { background: var(--emerald-bg); color: var(--emerald-text); border: 1px solid var(--emerald-border); }
+    .tier-card.medium .tier-badge { background: var(--amber-bg); color: var(--amber-text); border: 1px solid var(--amber-border); }
+    .tier-card.hard .tier-badge { background: var(--rose-bg); color: var(--rose-text); border: 1px solid var(--rose-border); }
+
+    .tier-time {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .tier-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .tier-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+
+    .tier-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 24px;
+    }
+
+    .tier-tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--surface-soft);
+      color: var(--text-body);
+      border: 1px solid var(--border);
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--brand-gradient);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 12px 20px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.25);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--brand-gradient-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(79, 70, 229, 0.32);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 11px 20px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.18s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-soft);
+      border-color: var(--indigo);
+      color: var(--indigo);
+    }
+
+    /* ==========================================================================
+       SCREEN 2: INVESTIGATION WORKSPACE (#study)
+       ========================================================================== */
+    #study {
+      align-items: center;
+      padding: 28px 20px 80px;
+    }
+
+    .study-wrap {
+      width: 100%;
+      max-width: 980px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .case-head-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .case-id-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mono-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--indigo-bg);
+      color: var(--indigo);
+      border: 1px solid var(--indigo-border);
+    }
+
+    .typology-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      text-transform: uppercase;
+    }
+
+    .case-title {
+      font-size: clamp(22px, 3vw, 28px);
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .case-narrative {
+      font-size: 15px;
+      color: var(--text-body);
+      line-height: 1.7;
+      margin-bottom: 22px;
+    }
+
+    /* Customer Profile Metadata Grid */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .profile-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .profile-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .profile-value {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .section-heading {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-heading svg {
+      color: var(--indigo);
+    }
+
+    /* Responsive Transaction & Evidence Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+    }
+
+    table.tx-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 680px;
+    }
+
+    table.tx-table th {
+      text-align: left;
+      padding: 11px 14px;
+      background: var(--bg);
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid var(--border);
+    }
+
+    table.tx-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-body);
+      vertical-align: top;
+    }
+
+    table.tx-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.tx-table tbody tr:hover {
+      background: var(--table-hover);
+    }
+
+    table.tx-table td.mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    table.tx-table td.amt {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    /* Red Flags & Intelligence Panel */
+    .flags-panel {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-left: 4px solid #D97706;
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+
+    .flags-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--amber-text);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .flags-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .flags-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 14px;
+      color: var(--text-primary);
+    }
+
+    .flags-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #D97706;
+    }
+
+    /* Analyst Decision Panel */
+    .decision-group {
+      margin-bottom: 22px;
+    }
+
+    .decision-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .decision-label span {
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .risk-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .risk-btn {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      text-align: left;
+      transition: all 0.18s ease;
+    }
+
+    .risk-btn:hover:not(:disabled) {
+      border-color: var(--border-strong);
+      background: var(--bg);
+    }
+
+    .risk-btn:disabled {
+      cursor: default;
+      opacity: 0.72;
+    }
+
+    .risk-btn-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .risk-btn-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .risk-btn.selected.low {
+      background: var(--emerald-bg);
+      border-color: #10B981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.14);
+    }
+    .risk-btn.selected.low .risk-btn-title { color: var(--emerald-text); }
+
+    .risk-btn.selected.medium {
+      background: var(--amber-bg);
+      border-color: #F59E0B;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.14);
+    }
+    .risk-btn.selected.medium .risk-btn-title { color: var(--amber-text); }
+
+    .risk-btn.selected.high {
+      background: var(--rose-bg);
+      border-color: #E11D48;
+      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.14);
+    }
+    .risk-btn.selected.high .risk-btn-title { color: var(--rose-text); }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .action-btn {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      transition: all 0.18s ease;
+    }
+
+    .action-btn:hover:not(:disabled) {
+      border-color: var(--border-strong);
+      background: var(--bg);
+    }
+
+    .action-btn:disabled {
+      cursor: default;
+      opacity: 0.72;
+    }
+
+    .action-btn.selected {
+      background: var(--indigo-bg);
+      border-color: var(--indigo);
+      color: var(--indigo);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+    }
+
+    .action-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--text-muted);
+    }
+
+    .action-btn.selected .action-icon {
+      background: var(--brand-gradient);
+      border-color: transparent;
+      color: #FFFFFF;
+    }
+
+    .reasoning-box {
+      width: 100%;
+      min-height: 92px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text-primary);
+      resize: vertical;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .reasoning-box::placeholder {
+      color: var(--text-muted);
+    }
+
+    .reasoning-box:focus {
+      outline: none;
+      background: var(--surface);
+      border-color: var(--indigo);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+    }
+
+    .submit-row {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .submit-row .btn-primary {
+      width: auto;
+      min-width: 210px;
+    }
+
+    /* ==========================================================================
+       EXPERT EVALUATION PANEL
+       ========================================================================== */
+    .eval-panel {
+      display: none;
+      animation: fadeSlideUp 0.3s ease forwards;
+      border-top: 4px solid var(--indigo);
+    }
+
+    .eval-panel.visible {
+      display: block;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .eval-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .eval-score-wrap {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 76px;
+      height: 76px;
+      flex-shrink: 0;
+    }
+
+    .ring-wrap svg {
+      transform: rotate(-90deg);
+      width: 76px;
+      height: 76px;
+    }
+
+    .ring-bg {
+      fill: none;
+      stroke: var(--surface-soft);
+      stroke-width: 7;
+    }
+
+    .ring-fg {
+      fill: none;
+      stroke-width: 7;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ring-num {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .eval-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .eval-heading {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .eval-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .eval-chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text-body);
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .compare-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .compare-box-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .compare-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 0;
+      font-size: 13.5px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .compare-row:last-child {
+      border-bottom: none;
+    }
+
+    .compare-row strong {
+      color: var(--text-primary);
+      text-align: right;
+    }
+
+    .status-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .status-tag.pass { background: var(--emerald-bg); color: var(--emerald-text); border: 1px solid var(--emerald-border); }
+    .status-tag.partial { background: var(--amber-bg); color: var(--amber-text); border: 1px solid var(--amber-border); }
+    .status-tag.miss { background: var(--rose-bg); color: var(--rose-text); border: 1px solid var(--rose-border); }
+
+    .rationale-box {
+      background: var(--indigo-bg);
+      border: 1px solid var(--indigo-border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 22px;
+    }
+
+    .rationale-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--indigo);
+      margin-bottom: 8px;
+    }
+
+    .rationale-text {
+      font-size: 14.5px;
+      color: var(--text-primary);
+      line-height: 1.7;
+    }
+
+    .eval-footer {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .eval-footer .btn-primary {
+      width: auto;
+      min-width: 190px;
+    }
+
+    /* ==========================================================================
+       SCREEN 3: RESULTS DASHBOARD (#results)
+       ========================================================================== */
+    #results {
+      align-items: center;
+      padding: 40px 20px 80px;
+    }
+
+    .results-wrap {
+      width: 100%;
+      max-width: 980px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .results-banner {
+      text-align: center;
+      padding: 36px 28px;
+    }
+
+    .res-ring-wrap {
+      position: relative;
+      width: 136px;
+      height: 136px;
+      margin: 0 auto 18px;
+    }
+
+    .res-ring-wrap svg {
+      transform: rotate(-90deg);
+      width: 136px;
+      height: 136px;
+    }
+
+    .res-ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .res-ring-pct {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1;
+    }
+
+    .res-ring-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .res-title {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .res-desc {
+      max-width: 580px;
+      margin: 0 auto 28px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .stat-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--indigo);
+      margin-bottom: 4px;
+    }
+
+    .stat-lbl {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .res-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .res-actions .btn-primary {
+      width: auto;
+    }
+
+    /* Accordion Review */
+    .accordion {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .acc-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .acc-head {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+    }
+
+    .acc-head:hover {
+      background: var(--bg);
+    }
+
+    .acc-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .acc-id {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--indigo);
+    }
+
+    .acc-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .acc-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .acc-body {
+      display: none;
+      padding: 16px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 13.5px;
+    }
+
+    .acc-item.open .acc-body {
+      display: block;
+    }
+
+    /* ==========================================================================
+       CUSTOM IN-APP CONFIRMATION MODAL (NO NATIVE confirm())
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--modal-backdrop);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.18);
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .modal-text {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .modal-actions .btn-primary {
+      width: auto;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 24px 20px 36px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: var(--footer-bg);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 900px) {
+      .tier-grid { grid-template-columns: 1fr; }
+      .profile-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .compare-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .brand-divider, .brand-subtitle { display: none; }
+      .header-inner { padding: 10px 16px; }
+      .card { padding: 20px 16px; }
+      .profile-grid { grid-template-columns: 1fr; }
+      .risk-grid { grid-template-columns: 1fr; }
+      .action-grid { grid-template-columns: 1fr; }
+      .submit-row .btn-primary, .eval-footer .btn-primary { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- ======================================================================
+         STICKY HEADER WITH REDESIGNED SARVAXA AI LOGO
+         ====================================================================== -->
+    <header>
+      <div class="header-inner">
+        <div class="brand" id="brandHomeBtn" role="button" tabindex="0" title="Return to Home">
+          <!-- Official Sarvaxa Ai Ribbon S + Orbital Swoosh + 6 Dispersing Pixel Squares SVG -->
+          <svg class="brand-logo-svg" viewBox="0 0 116 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="srvxNavyCyan" x1="18" y1="12" x2="76" y2="66" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#001B5E" />
+                <stop offset="52%" stop-color="#0066CC" />
+                <stop offset="100%" stop-color="#00AEEF" />
+              </linearGradient>
+              <linearGradient id="srvxCyanBlue" x1="20" y1="24" x2="78" y2="58" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#00AEEF" />
+                <stop offset="55%" stop-color="#0066CC" />
+                <stop offset="100%" stop-color="#001B5E" />
+              </linearGradient>
+              <linearGradient id="srvxSwoosh" x1="8" y1="68" x2="88" y2="8" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#00AEEF" />
+                <stop offset="55%" stop-color="#0066CC" />
+                <stop offset="100%" stop-color="#00AEEF" />
+              </linearGradient>
+              <linearGradient id="srvxPixel" x1="84" y1="8" x2="108" y2="42" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#00AEEF" />
+                <stop offset="100%" stop-color="#0066CC" />
+              </linearGradient>
+            </defs>
+
+            <!-- Outer Orbital Swoosh Arc (Back/Upper-Right) -->
+            <path d="M68 12C82 6 93 11 86 24C82 32 74 39 67 44L63 39C70 34 76 28 79 21C82 14 77 12 68 12Z" fill="url(#srvxSwoosh)" />
+
+            <!-- 3D Slanted Ribbon 'S' — Top Bar -->
+            <path d="M36 14H74L64 26H39C35 26 33 28 35 31C31 28 29 22 33 17C34 15 35 14 36 14Z" fill="url(#srvxNavyCyan)" />
+            <!-- 3D Slanted Ribbon 'S' — Center Diagonal Ribbon -->
+            <path d="M33 22C30 28 32 36 42 39L57 43C65 45 68 50 65 57C63 61 59 64 53 66C61 63 63 55 56 51C50 48 41 47 35 44C25 40 24 29 33 22Z" fill="url(#srvxCyanBlue)" />
+            <!-- 3D Slanted Ribbon 'S' — Inner Fold Shadow -->
+            <path d="M39 26C36 27 36 31 41 33L58 37C69 40 73 48 68 58C64 64 56 67 48 67C56 64 62 59 61 52C60 47 55 45 48 43L37 40C29 37 29 28 39 26Z" fill="#001B5E" fill-opacity="0.88" />
+            <!-- 3D Slanted Ribbon 'S' — Bottom Base Bar -->
+            <path d="M29 53H61C58 59 51 64 43 64H20L29 53Z" fill="#001B5E" />
+
+            <!-- Outer Orbital Swoosh Arc (Front/Lower-Left) -->
+            <path d="M26 38C11 49 4 62 11 69C19 76 42 71 61 59C64 57 66 54 67 51C62 55 54 59 45 62C31 67 19 68 16 64C13 60 18 49 26 38Z" fill="url(#srvxSwoosh)" />
+
+            <!-- 6 Dispersing Digital Pixel Squares (Upper-Right) -->
+            <rect x="90" y="9" width="8.5" height="8.5" rx="1.2" fill="url(#srvxPixel)" />
+            <rect x="103" y="15" width="4.5" height="4.5" rx="0.8" fill="#00AEEF" />
+            <rect x="96" y="21" width="5.5" height="5.5" rx="0.9" fill="#0066CC" />
+            <rect x="83" y="26" width="9.5" height="9.5" rx="1.4" fill="url(#srvxPixel)" />
+            <rect x="96" y="31" width="4.5" height="4.5" rx="0.8" fill="#00AEEF" />
+            <rect x="76" y="38" width="6.5" height="6.5" rx="1" fill="#001B5E" />
+          </svg>
+
+          <div class="brand-wordmark-wrap">
+            <span class="brand-wordmark">
+              Sarvaxa
+              <!-- Stylized 'Ai' Mark: Gradient Chevron A with Nested Triangle + Clean 'i' -->
+              <svg class="brand-ai-svg" viewBox="0 0 42 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ai">
+                <defs>
+                  <linearGradient id="srvxAiGrad" x1="0" y1="2" x2="40" y2="26" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#00AEEF" />
+                    <stop offset="100%" stop-color="#0066CC" />
+                  </linearGradient>
+                </defs>
+                <!-- Stylized Chevron 'A' -->
+                <path d="M13.5 2L2 26H8.2L13.5 14.2L18.8 26H25L13.5 2Z" fill="url(#srvxAiGrad)" />
+                <!-- Nested Inner Triangle at Bottom Center -->
+                <path d="M13.5 17.8L9.8 26H17.2L13.5 17.8Z" fill="#0066CC" />
+                <!-- Clean Vertical 'i' Bar + Circular Dot -->
+                <circle cx="34.5" cy="4.2" r="2.8" fill="#00AEEF" />
+                <rect x="31.8" y="9.5" width="5.4" height="16.5" rx="1.2" fill="url(#srvxAiGrad)" />
+        <div class="header-right">
+          <div class="header-status" id="headerStatus" style="display: none;">
+            <span class="hdr-pill easy" id="hdrTierPill">EASY</span>
+            <span class="hdr-pill" id="hdrCaseCounter">Case 01 / 10</span>
+            <span class="hdr-pill hdr-score-pill">Score: <strong id="hdrScore">0</strong></span>
+          </div>
+
+          <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle dark and light mode">
+            <span id="themeIcon" aria-hidden="true"></span>
+            <span id="themeLabel">Dark</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="header-progress-track" id="hdrProgressTrack">
+        <div class="header-progress-fill" id="hdrProgressFill"></div>
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         SCREEN 1: HOME (#home)
+         ====================================================================== -->
+    <main id="home" class="screen active">
+      <div class="home-wrap">
+        <div class="hero">
+          <div class="hero-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+            </svg>
+            <span>Sarvaxa AI Preparation Guide</span>
+          </div>
+
+          <h1 class="hero-title">
+            Master Real-World <span class="editorial">KYC &amp; AML</span> Investigations
+          </h1>
+
+          <p class="hero-sub">
+            Sharpen your financial crime investigation judgment across 30 realistic customer due diligence, transaction monitoring, and sanctions scenarios—complete with instant regulatory benchmarking.
+          </p>
+
+          <div class="hero-stats">
+            <div class="hero-stat-chip">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="8" x2="17" y2="8"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="7" y1="16" x2="13" y2="16"/></svg>
+              30 Real-World Cases
+            </div>
+            <div class="hero-stat-chip">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+              3 Difficulty Tiers
+            </div>
+            <div class="hero-stat-chip">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              Instant Regulatory Scoring
+            </div>
+          </div>
+        </div>
+
+        <div class="tier-grid">
+          <!-- EASY -->
+          <div class="tier-card easy">
+            <div>
+              <div class="tier-top">
+                <span class="tier-badge">Foundational · 10 Cases</span>
+                <span class="tier-time">~12 mins</span>
+              </div>
+              <h2 class="tier-title">Easy</h2>
+              <p class="tier-desc">
+                Build core investigative instincts on single-layer red flags, clear KYC/CDD discrepancies, money mules, and obvious false positives.
+              </p>
+              <div class="tier-tags">
+                <span class="tier-tag">Structuring</span>
+                <span class="tier-tag">KYC / CDD Gaps</span>
+                <span class="tier-tag">Money Mules</span>
+                <span class="tier-tag">False Positives</span>
+              </div>
+            </div>
+            <button type="button" class="btn-primary start-tier-btn" data-tier="easy">
+              Start Simulation <span>→</span>
+            </button>
+          </div>
+
+          <!-- MEDIUM -->
+          <div class="tier-card medium">
+            <div>
+              <div class="tier-top">
+                <span class="tier-badge">Intermediate · 10 Cases</span>
+                <span class="tier-time">~18 mins</span>
+              </div>
+              <h2 class="tier-title">Medium</h2>
+              <p class="tier-desc">
+                Analyze multi-layered activity, PEP wealth discrepancies, Trade-Based Money Laundering (TBML), crypto mixers, and shell UBOs.
+              </p>
+              <div class="tier-tags">
+                <span class="tier-tag">PEP Layering</span>
+                <span class="tier-tag">TBML</span>
+                <span class="tier-tag">Crypto Mixers</span>
+                <span class="tier-tag">Shell Companies</span>
+              </div>
+            </div>
+            <button type="button" class="btn-primary start-tier-btn" data-tier="medium">
+              Start Simulation <span>→</span>
+            </button>
+          </div>
+
+          <!-- HARD -->
+          <div class="tier-card hard">
+            <div>
+              <div class="tier-top">
+                <span class="tier-badge">Advanced · 10 Cases</span>
+                <span class="tier-time">~25 mins</span>
+              </div>
+              <h2 class="tier-title">Hard</h2>
+              <p class="tier-desc">
+                Tackle elite-level BMPE/Hawala networks, mirror trading, maritime AIS spoofing, synthetic ID rings, and complex sanctions evasion.
+              </p>
+              <div class="tier-tags">
+                <span class="tier-tag">BMPE / Hawala</span>
+                <span class="tier-tag">Mirror Trading</span>
+                <span class="tier-tag">AIS Spoofing</span>
+                <span class="tier-tag">Sanctions Evasion</span>
+              </div>
+            </div>
+            <button type="button" class="btn-primary start-tier-btn" data-tier="hard">
+              Start Simulation <span>→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ======================================================================
+         SCREEN 2: INVESTIGATION WORKSPACE (#study)
+         ====================================================================== -->
+    <section id="study" class="screen">
+      <div class="study-wrap">
+        <!-- Case Header + Customer Profile Card -->
+        <article class="card">
+          <div class="case-head-top">
+            <div class="case-id-group">
+              <span class="mono-badge" id="caseId">SRVX-E01</span>
+              <span class="typology-pill" id="caseTypology">STRUCTURING</span>
+            </div>
+            <span class="hdr-pill easy" id="caseDiffBadge">EASY TIER</span>
+          </div>
+
+          <h2 class="case-title" id="caseTitle">Case Title</h2>
+          <p class="case-narrative" id="caseNarrative"></p>
+
+          <!-- Customer Profile Metadata Grid -->
+          <div class="profile-grid" id="profileGrid"></div>
+        </article>
+
+        <!-- Transaction & Evidence Table Card -->
+        <section class="card">
+          <div class="section-heading">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            <span>Transaction &amp; Evidence Log</span>
+          </div>
+          <div class="table-wrap">
+            <table class="tx-table">
+              <thead>
+                <tr>
+                  <th>Date / Ref</th>
+                  <th>Amount</th>
+                  <th>Counterparty</th>
+                  <th>Channel</th>
+                  <th>Jurisdiction</th>
+                  <th>Notes / Details</th>
+                </tr>
+              </thead>
+              <tbody id="txBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Red Flags & Intelligence Panel -->
+        <section class="flags-panel">
+          <div class="flags-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span>Alert Triggers, Red Flags &amp; Intelligence</span>
+          </div>
+          <ul class="flags-list" id="flagsList"></ul>
+        </section>
+
+        <!-- Analyst Decision Panel -->
+        <section class="card" id="decisionCard">
+          <div class="section-heading">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            <span>Analyst Investigation Decision</span>
+          </div>
+
+          <div class="decision-group">
+            <span class="decision-label">1. Assign Risk Rating</span>
+            <div class="risk-grid" id="riskGroup">
+              <button type="button" class="risk-btn low" data-risk="low">
+                <span class="risk-btn-title">Low Risk</span>
+                <span class="risk-btn-sub">Consistent with profile / benign</span>
+              </button>
+              <button type="button" class="risk-btn medium" data-risk="medium">
+                <span class="risk-btn-title">Medium Risk</span>
+                <span class="risk-btn-sub">Unexplained variance; needs EDD</span>
+              </button>
+              <button type="button" class="risk-btn high" data-risk="high">
+                <span class="risk-btn-title">High Risk</span>
+                <span class="risk-btn-sub">Strong ML/TF or sanctions nexus</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="decision-group">
+            <span class="decision-label">2. Select Compliance Action</span>
+            <div class="action-grid" id="actionGroup">
+              <button type="button" class="action-btn" data-action="false_positive">
+                <span class="action-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span>Close as False Positive</span>
+              </button>
+              <button type="button" class="action-btn" data-action="edd">
+                <span class="action-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </span>
+                <span>Request EDD / RFI (Enhanced Due Diligence)</span>
+              </button>
+              <button type="button" class="action-btn" data-action="mlro">
+                <span class="action-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/></svg>
+                </span>
+                <span>Escalate to MLRO / Compliance</span>
+              </button>
+              <button type="button" class="action-btn" data-action="sar_freeze">
+                <span class="action-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                </span>
+                <span>File SAR / STR &amp; Freeze/Restrict</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="decision-group">
+            <label for="reasoningInput" class="decision-label">3. Analyst Reasoning <span>(Optional — SAR narrative / rationale notes)</span></label>
+            <textarea
+              id="reasoningInput"
+              class="reasoning-box"
+              placeholder="Document key red flags, KYC profile variances, and applicable FATF / FinCEN / FIU-IND / BSA obligations..."
+            ></textarea>
+          </div>
+
+          <div class="submit-row">
+            <button type="button" class="btn-primary" id="submitBtn" disabled>Submit Evaluation</button>
+          </div>
+        </section>
+
+        <!-- Animated Expert Evaluation Panel -->
+        <section class="card eval-panel" id="evalPanel" aria-live="polite">
+          <div class="eval-top">
+            <div class="eval-score-wrap">
+              <div class="ring-wrap">
+                <svg viewBox="0 0 76 76">
+                  <defs>
+                    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#4F46E5" />
+                      <stop offset="100%" stop-color="#06B6D4" />
+                    </linearGradient>
+                  </defs>
+                  <circle class="ring-bg" cx="38" cy="38" r="31" />
+                  <circle class="ring-fg" id="evalRingFg" cx="38" cy="38" r="31" stroke="url(#ringGrad)" stroke-dasharray="194.78" stroke-dashoffset="194.78" />
+                </svg>
+                <div class="ring-num" id="evalScoreNum">0</div>
+              </div>
+              <div>
+                <div class="eval-kicker">CASE EVALUATION SCORE</div>
+                <div class="eval-heading" id="evalHeading">Expert Alignment</div>
+              </div>
+            </div>
+
+            <div class="eval-chips">
+              <span class="eval-chip" id="evalRiskPts">Risk: 0/50</span>
+              <span class="eval-chip" id="evalActionPts">Action: 0/50</span>
+            </div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="compare-box">
+              <div class="compare-box-title">Your Assessment</div>
+              <div class="compare-row">
+                <span>Risk Rating</span>
+                <strong id="cmpUserRisk">—</strong>
+              </div>
+              <div class="compare-row">
+                <span>Compliance Action</span>
+                <strong id="cmpUserAction">—</strong>
+              </div>
+            </div>
+            <div class="compare-box">
+              <div class="compare-box-title">Expert Benchmark</div>
+              <div class="compare-row">
+                <span>Risk Rating</span>
+                <strong id="cmpBenchRisk">—</strong>
+              </div>
+              <div class="compare-row">
+                <span>Compliance Action</span>
+                <strong id="cmpBenchAction">—</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="rationale-box">
+            <div class="rationale-title">Regulatory Rationale &amp; Typology Analysis</div>
+            <p class="rationale-text" id="evalRationale"></p>
+          </div>
+
+          <div class="eval-footer">
+            <button type="button" class="btn-primary" id="nextCaseBtn">Next Case →</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 3: RESULTS DASHBOARD (#results)
+         ====================================================================== -->
+    <section id="results" class="screen">
+      <div class="results-wrap">
+        <div class="card results-banner">
+          <div class="hero-badge" id="resTierBadge">EASY TIER COMPLETE</div>
+
+          <div class="res-ring-wrap">
+            <svg viewBox="0 0 136 136">
+              <circle class="ring-bg" cx="68" cy="68" r="58" stroke-width="9" />
+              <circle class="ring-fg" id="resRingFg" cx="68" cy="68" r="58" stroke-width="9" stroke="url(#ringGrad)" stroke-dasharray="364.42" stroke-dashoffset="364.42" />
+            </svg>
+            <div class="res-ring-center">
+              <span class="res-ring-pct" id="resPct">0%</span>
+              <span class="res-ring-sub">OVERALL</span>
+            </div>
+          </div>
+
+          <h2 class="res-title" id="resProficiency">Lead AML Investigator</h2>
+          <p class="res-desc" id="resDesc"></p>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-val" id="statOverall">0%</div>
+              <div class="stat-lbl">Overall Score</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val" id="statRiskAcc">0%</div>
+              <div class="stat-lbl">Risk Rating Accuracy</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val" id="statActionAcc">0%</div>
+              <div class="stat-lbl">Action Accuracy</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val" id="statCompleted">10 / 10</div>
+              <div class="stat-lbl">Cases Completed</div>
+            </div>
+          </div>
+
+          <div class="res-actions">
+            <button type="button" class="btn-primary" id="retryTierBtn">Retry This Tier</button>
+            <button type="button" class="btn-secondary" id="tryAnotherBtn">Try Another Difficulty</button>
+            <button type="button" class="btn-secondary" id="returnHomeBtn">Return to Home</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-heading">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span>Case-by-Case Performance Review</span>
+          </div>
+          <div class="accordion" id="reviewAccordion"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <strong>Sarvaxa AI</strong> · KYC &amp; AML Preparation Simulator · Built for Financial Crime Compliance Excellence
+    </footer>
+  </div>
+
+  <!-- Custom In-App Confirmation Modal -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <h3 class="modal-title" id="modalTitle">Leave Current Simulation?</h3>
+      <p class="modal-text">Your current investigation progress and session score will be reset if you return to the home screen.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="modalCancelBtn">Continue Investigating</button>
+        <button type="button" class="btn-primary" id="modalConfirmBtn">Return Home</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       LABELS & SCORING MAPS
+       ========================================================================== */
+    const RISK_LABELS = {
+      low: 'Low Risk',
+      medium: 'Medium Risk',
+      high: 'High Risk'
+    };
+
+    const ACTION_LABELS = {
+      false_positive: 'Close as False Positive',
+      edd: 'Request EDD / RFI',
+      mlro: 'Escalate to MLRO / Compliance',
+      sar_freeze: 'File SAR / STR & Freeze/Restrict'
+    };
+
+    const RISK_ORDER = ['low', 'medium', 'high'];
+    const ACTION_ORDER = ['false_positive', 'edd', 'mlro', 'sar_freeze'];
+
+    /* ==========================================================================
+       30 REAL-WORLD KYC & AML SCENARIOS (10 EASY, 10 MEDIUM, 10 HARD)
+       ========================================================================== */
+    const SCENARIOS = {
+      easy: [
+        {
+          id: 'SRVX-E01',
+          typology: 'STRUCTURING',
+          title: 'Structured Cash Deposits Below CTR Threshold',
+          narrative: 'A retail café owner has made daily cash deposits between $8,900 and $9,600 across five separate branches over 10 days. Total monthly cash deposits reached $256,000 against a declared onboarding turnover of $15,000/month.',
+          profile: {
+            name: 'Marcus Vance (Vance Brews LLC)',
+            accountType: 'Small Business Checking',
+            onboardingRisk: 'Medium',
+            jurisdiction: 'United States (NY)',
+            occupation: 'Retail Café Owner',
+            expectedActivity: '$15,000 / month'
+          },
+          transactions: [
+            { date: '2026-11-02 · TX-101', amount: '$9,200', counterparty: 'Cash Deposit (Branch #14)', channel: 'Branch Cash', jurisdiction: 'US-NY', notes: 'Small denomination bills' },
+            { date: '2026-11-04 · TX-102', amount: '$9,500', counterparty: 'Cash Deposit (Branch #08)', channel: 'Branch Cash', jurisdiction: 'US-NY', notes: 'Just below $10k CTR' },
+            { date: '2026-11-06 · TX-103', amount: '$9,400', counterparty: 'Cash Deposit (Branch #22)', channel: 'Branch Cash', jurisdiction: 'US-NY', notes: 'Different teller used' },
+            { date: '2026-11-09 · TX-104', amount: '$9,600', counterparty: 'Cash Deposit (Branch #14)', channel: 'Branch Cash', jurisdiction: 'US-NY', notes: 'Consistent sub-threshold' }
+          ],
+          flags: [
+            'Deposits deliberately structured just below the $10,000 BSA/CTR reporting threshold.',
+            'Monthly cash volume ($256,000) exceeds declared KYC turnover ($15,000) by over 17x.',
+            'Branch-hopping pattern designed to avoid teller familiarity.'
+          ],
+          correctRisk: 'high',
+          correctAction: 'sar_freeze',
+          rationale: 'Textbook structuring (smurfing) is a standalone federal offense under 31 U.S.C. §5324 (BSA) and FATF placement indicators regardless of fund legitimacy. Because the pattern is overt and severe, filing a SAR/STR with FinCEN/FIU and restricting/reviewing the account (while strictly avoiding tipping off) is required.'
+        },
+        {
+          id: 'SRVX-E02',
+          typology: 'MONEY MULE',
+          title: 'Rapid Pass-Through on Newly Opened Student Account',
+          narrative: 'A 20-year-old university student opened a zero-balance checking account 5 days ago. It immediately received a $45,000 international wire from an overseas corporate entity and dispersed $44,700 to three unrelated domestic accounts within 36 hours.',
+          profile: {
+            name: 'Liam Carter',
+            accountType: 'Personal Student Checking',
+            onboardingRisk: 'Low',
+            jurisdiction: 'United Kingdom',
+            occupation: 'Part-Time University Student',
+            expectedActivity: '$1,200 / month'
+          },
+          transactions: [
+            { date: '2026-11-10 · TX-201', amount: '+$45,000', counterparty: 'Apex Global Trade Ltd', channel: 'SWIFT Wire', jurisdiction: 'UAE', notes: 'Ref: "Project Services"' },
+            { date: '2026-11-11 · TX-202', amount: '-$15,000', counterparty: 'D. Kowalski (Unrelated)', channel: 'Faster Payments', jurisdiction: 'UK', notes: 'Immediate outbound split' },
+            { date: '2026-11-11 · TX-203', amount: '-$15,000', counterparty: 'R. Patel (Unrelated)', channel: 'Faster Payments', jurisdiction: 'UK', notes: 'Immediate outbound split' },
+            { date: '2026-11-12 · TX-204', amount: '-$14,700', counterparty: 'S. Mensah (Unrelated)', channel: 'Faster Payments', jurisdiction: 'UK', notes: '$300 residual left (mule fee)' }
+          ],
+          flags: [
+            'Account opened 5 days prior with zero balance followed by immediate $45k foreign wire.',
+            '99.3% of funds dispersed to 3 unrelated domestic beneficiaries within 36 hours.',
+            'Extreme mismatch with student KYC profile ($1,200/mo expected).'
+          ],
+          correctRisk: 'high',
+          correctAction: 'sar_freeze',
+          rationale: 'Classic money mule pass-through behavior used in the layering stage of money laundering. The rapid in-and-out velocity, $300 retained commission, and complete profile mismatch warrant an immediate SAR/STR filing and account restriction to halt further mule exploitation.'
+        },
+        {
+          id: 'SRVX-E03',
+          typology: 'FALSE POSITIVE',
+          title: 'Seasonal Holiday Retail Spike with Verified Suppliers',
+          narrative: 'An established 6-year retail toy boutique triggered a volume alert after November–December receipts rose 2.6x above its rolling 10-month average. Prior 3-year account history shows identical Q4 spikes, and all outflows match known toy wholesalers.',
+          profile: {
+            name: 'Wonderland Toys Inc.',
+            accountType: 'Commercial Operating Account',
+            onboardingRisk: 'Low',
+            jurisdiction: 'Canada (ON)',
+            occupation: 'Specialty Toy Boutique',
+            expectedActivity: '$42,000 / month (Seasonal)'
+          },
+          transactions: [
+            { date: '2026-11-28 · TX-301', amount: '+$64,200', counterparty: 'Merchant POS Settlements', channel: 'Card Acquirer', jurisdiction: 'CA', notes: 'Black Friday / Holiday sales' },
+            { date: '2026-12-05 · TX-302', amount: '+$48,800', counterparty: 'Merchant POS Settlements', channel: 'Card Acquirer', jurisdiction: 'CA', notes: 'Consistent card-to-cash ratio' },
+            { date: '2026-12-08 · TX-303', amount: '-$58,000', counterparty: 'Hasbro & Mattel Dist.', channel: 'EFT / ACH', jurisdiction: 'CA/US', notes: 'Verified toy distributors' }
+          ],
+          flags: [
+            'Automated rule alert: Monthly credits exceeded 2.5x 10-month rolling average.',
+            'Historical 3-year review confirms predictable Q4 holiday seasonality.',
+            '100% of settlements come from regulated card acquirers and pay verified wholesalers.'
+          ],
+          correctRisk: 'low',
+          correctAction: 'false_positive',
+          rationale: 'Effective AML investigators must distinguish legitimate business seasonality from illicit activity. Because the Q4 spike is fully corroborated by 6 years of account history, regulated POS card settlements, and verified wholesale counterparties, this alert should be documented and closed as a False Positive.'
+        },
+        {
+          id: 'SRVX-E04',
+          typology: 'KYC / CDD GAP',
+          title: 'Tampered Proof of Address & Liveness Failure at Onboarding',
+          narrative: 'A digital onboarding applicant for a high-limit investment account uploaded a utility bill whose PDF metadata revealed Photoshop editing. The applicant also failed biometric liveness twice before passing from a different country IP.',
+          profile: {
+            name: 'Victor Alvarez',
+            accountType: 'Private Wealth Brokerage',
+            onboardingRisk: 'Pending',
+            jurisdiction: 'Spain / Unknown IP',
+            occupation: 'Declared: Self-Employed Consultant',
+            expectedActivity: '$50,000 / month'
+          },
+          transactions: [
+            { date: '2026-11-14 · KYC-01', amount: 'N/A', counterparty: 'Utility Bill PDF Upload', channel: 'eKYC Portal', jurisdiction: 'ES', notes: 'Forensics: Font kerning & metadata altered' },
+            { date: '2026-11-14 · KYC-02', amount: 'N/A', counterparty: 'Biometric Liveness', channel: 'Mobile App', jurisdiction: 'ES → RO', notes: '2 failures; IP jumped country on 3rd try' }
+          ],
+          flags: [
+            'Document forensics confirmed altered PDF metadata on Proof of Address.',
+            'Repeated liveness check failures indicate potential presentation attack / spoofing.',
+            'Sudden cross-border IP jump during onboarding session.'
+          ],
+          correctRisk: 'high',
+          correctAction: 'sar_freeze',
+          rationale: 'Under FATF Recommendation 10 and CDD regulations, institutions must never open an account when identity cannot be satisfactorily verified. Forged KYC documents and spoofing attempts require blocking/freezing onboarding, escalating to compliance, and evaluating a SAR/STR for attempted identity fraud.'
+        },
+        {
+          id: 'SRVX-E05',
+          typology: 'CASH INTENSIVE',
+          title: 'Convenience Store Cash Surge & Unexplained Offshore Wire',
+          narrative: 'A suburban convenience store with $30,000 expected monthly turnover averaged $95,000/month in cash deposits over two months. While $60,000/month paid legitimate local wholesalers, $25,000/month was wired to an offshore personal account.',
+          profile: {
+            name: 'QuickMart Corner LLC',
+            accountType: 'Business Checking',
+            onboardingRisk: 'Medium',
+            jurisdiction: 'United States (NJ)',
+            occupation: 'Convenience Store',
+            expectedActivity: '$30,000 / month'
+          },
+          transactions: [
+            { date: '2026-10-31 · TX-501', amount: '+$92,400', counterparty: 'Branch & ATM Cash', channel: 'Cash', jurisdiction: 'US-NJ', notes: '3x declared turnover' },
+            { date: '2026-11-30 · TX-502', amount: '+$97,600', counterparty: 'Branch & ATM Cash', channel: 'Cash', jurisdiction: 'US-NJ', notes: 'Sustained elevated cash' },
+            { date: '2026-11-15 · TX-503', amount: '-$60,000', counterparty: 'Tri-State Wholesale Foods', channel: 'ACH', jurisdiction: 'US-NJ', notes: 'Verified local supplier' },
+            { date: '2026-11-22 · TX-504', amount: '-$25,000', counterparty: 'J. Morales (Personal)', channel: 'SWIFT Wire', jurisdiction: 'Panama', notes: 'No commercial rationale' }
+          ],
+          flags: [
+            'Cash volume is 3x declared KYC turnover with no documented store expansion.',
+            'Outgoing wire to an unrelated offshore personal account in Panama.',
+            'Legitimate local wholesale activity is also present (possible commingling).'
+          ],
+          correctRisk: 'medium',
+          correctAction: 'edd',
+          rationale: 'Cash-intensive businesses carry inherent commingling risk, and the $25k Panama wire is a clear anomaly. However, because legitimate wholesale activity is present and no confirmed predicate offense is yet established, issuing an Enhanced Due Diligence (EDD / RFI) request for updated financials and wire justification is the right calibrated first step.'
+        },
+        {
+          id: 'SRVX-E06',
+          typology: 'FUNNEL ACCOUNT',
+          title: 'Multi-State Third-Party Cash Deposits & Local Cash-Out',
+          narrative: 'A personal checking account in New York received 14 cash deposits ($2,500–$4,500 each, totaling $48,000) made by unrelated individuals across California, Texas, and Florida branches over 10 days, followed by a $46,000 cash withdrawal in New York.',
+          profile: {
+            name: 'Elena Rostova',
+            accountType: 'Personal Checking',
+            onboardingRisk: 'Low',
+            jurisdiction: 'United States (NY)',
+            occupation: 'Freelance Graphic Designer',
+            expectedActivity: '$4,500 / month'
+          },
+          transactions: [
+            { date: '2026-11-01 · TX-601', amount: '+$16,500', counterparty: '5x Unrelated Depositors', channel: 'Branch Cash', jurisdiction: 'US-CA', notes: 'Los Angeles & San Diego branches' },
+            { date: '2026-11-05 · TX-602', amount: '+$17,500', counterparty: '5x Unrelated Depositors', channel: 'Branch Cash', jurisdiction: 'US-TX', notes: 'Houston & Dallas branches' },
+            { date: '2026-11-09 · TX-603', amount: '+$14,000', counterparty: '4x Unrelated Depositors', channel: 'Branch Cash', jurisdiction: 'US-FL', notes: 'Miami branches' },
+            { date: '2026-11-11 · TX-604', amount: '-$46,000', counterparty: 'Account Holder Cash Out', channel: 'Branch Cash', jurisdiction: 'US-NY', notes: 'Withdrawn in New York' }
+          ],
+          flags: [
+            'Geographically dispersed third-party cash deposits across 3 distant states.',
+            'All deposits kept well below $10,000 CTR threshold.',
+            'Rapid local cash withdrawal matching FinCEN Funnel Account advisory.'
+          ],
+          correctRisk: 'high',
+          correctAction: 'sar_freeze',
+          rationale: 'This is a textbook FinCEN Funnel Account typology frequently linked to narcotics proceeds and Trade-Based Money Laundering cash collection. Multiple unrelated cash depositors across distant states followed by immediate cash withdrawal has no legitimate personal banking explanation and mandates a SAR/STR and account restriction.'
+        },
+        {
+          id: 'SRVX-E07',
+          typology: 'DORMANT ACCOUNT',
+          title: 'Dormant Retiree Account — Sudden Wire to Crypto Exchange',
+          narrative: 'A retired teacher\'s savings account, dormant for 4 years with a $180 balance, suddenly received a $120,000 wire from an offshore trading firm. The next morning, an online wire request for $118,500 to a foreign crypto exchange was queued.',
+          profile: {
+            name: 'Arthur Pendelton',
+            accountType: 'Personal Savings',
+            onboardingRisk: 'Low',
+            jurisdiction: 'United States (OH)',
+            occupation: 'Retired Schoolteacher',
+            expectedActivity: 'Dormant (<$200/yr)'
+          },
+          transactions: [
+            { date: '2022–2026 · HIST', amount: '$180', counterparty: 'Static Balance', channel: 'Dormant', jurisdiction: 'US-OH', notes: 'Zero activity for 4 years' },
+            { date: '2026-11-18 · TX-701', amount: '+$120,000', counterparty: 'Kestrel Offshore Trading', channel: 'SWIFT Wire', jurisdiction: 'Seychelles', notes: 'No prior relationship' },
+            { date: '2026-11-19 · TX-702', amount: '-$118,500', counterparty: 'CoinBridge Global (Pending)', channel: 'Online Wire', jurisdiction: 'Offshore', notes: 'Pending release to crypto exchange' }
+          ],
+          flags: [
+            'Sudden reactivation of a 4-year dormant account with a 660x balance spike.',
+            'Immediate pending wire to a high-risk overseas cryptocurrency exchange.',
+            'High likelihood of Account Takeover (ATO) or illicit pass-through.'
+          ],
+          correctRisk: 'high',
+          correctAction: 'sar_freeze',
+          rationale: 'Sudden high-value reactivation of a dormant retiree account paired with an immediate pending crypto wire is a critical indicator of ATO or mule exploitation. Because the outgoing wire is pending, you must immediately freeze/restrict the transaction, verify the customer out-of-band, and file a SAR/STR.'
+        },
+        {
+          id: 'SRVX-E08',
+          typology: 'TRAVEL RULE',
+          title: 'Repeated $2,950 Wires Below $3,000 Travel Rule Limit',
+          narrative: 'A walk-in money services customer sent six international wires over 72 hours to the same beneficiary in a high-risk jurisdiction. Every wire was exactly $2,950—just below the $3,000 Travel Rule recordkeeping threshold.',
+          profile: {
+            name: 'Tariq Al-Mansoor',
+            accountType: 'Walk-in MSB Remitter',
+            onboardingRisk: 'Medium',
+            jurisdiction: 'United States (MI)',
+            occupation: 'Auto Parts Sales',
+            expectedActivity: '$2,000 / month'
+          },
+          transactions: [
+            { date: '2026-11-12 · TX-801', amount: '$2,950', counterparty: 'N. Haddad (Same Beneficiary)', channel: 'MSB Wire', jurisdiction: 'High-Risk', notes: 'AM transfer — below $3,000' },
+            { date: '2026-11-12 · TX-802', amount: '$2,950', counterparty: 'N. Haddad (Same Beneficiary)', channel: 'MSB Wire', jurisdiction: 'High-Risk', notes: 'PM transfer — below $3,000' },
+            { date: '2026-11-13 · TX-803', amount: '$5,900', counterparty: 'N. Haddad (2x $2,950)', channel: 'MSB Wire', jurisdiction: 'High-Risk', notes: 'Split across 2 receipts' },
+            { date: '2026-11-14 · TX-804', amount: '$5,900', counterparty: 'N. Haddad (2x $2,950)', channel: 'MSB Wire', jurisdiction: 'High-Risk', notes: 'Total $17,700 in 72 hours' }
+          ],
+          flags: [
+            'Six identical $2,950 wires structured just below the $3,000 Travel Rule threshold.',
+            'Same originator and same beneficiary across 72 hours.',
+            'Deliberate evasion of BSA (31 CFR §1010.410) / FATF Rec. 16 recordkeeping.'
+          ],
+          correctRisk: 'high',
+          correctAction: 'sar_freeze',
+          rationale: 'Splitting international remittances into $2,950 increments to evade the $3,000 Funds Travel Rule threshold is classic recordkeeping structuring. This warrants filing a SAR/STR and restricting further structured remittances.'
+        },
+        {
+          id: 'SRVX-E09',
+          typology: 'FALSE POSITIVE',
+          title: 'Documented Inheritance Deposit from Estate Attorney',
+          narrative: 'A salaried nurse with $5,500 monthly income received a one-time $185,000 wire from a regulated domestic law firm\'s IOLTA trust account. The customer proactively submitted probate court letters and the estate distribution statement.',
+          profile: {
+            name: 'Hannah Lindqvist',
+            accountType: 'Personal Checking & Savings',
+            onboardingRisk: 'Low',
+            jurisdiction: 'United States (WA)',
+            occupation: 'Registered Nurse',
+            expectedActivity: '$5,500 / month'
+          },
+          transactions: [
+            { date: '2026-11-15 · TX-901', amount: '+$185,000', counterparty: 'Miller & Reid LLP IOLTA', channel: 'Fedwire', jurisdiction: 'US-WA', notes: 'Ref: Estate of E. Lindqvist' },
+            { date: '2026-11-17 · TX-902', amount: '-$150,000', counterparty: 'Internal High-Yield Savings', channel: 'Internal Transfer', jurisdiction: 'US-WA', notes: 'Moved to personal savings' }
+          ],
+          flags: [
+            'Large-value credit alert: Single wire >30x monthly declared salary.',
+            'Originator verified as a licensed local estate law firm IOLTA account.',
+            'Probate court order and estate distribution letter fully corroborate Source of Funds.'
+          ],
+          correctRisk: 'low',
+          correctAction: 'false_positive',
+          rationale: 'Although the $185,000 wire significantly exceeds regular salary, the Source of Funds is independently verified by a regulated law firm\'s IOLTA account and official probate documentation. Close as a False Positive and archive the probate records in the KYC file.'
+        },
+        {
+          id: 'SRVX-E10',
+          typology: 'SHELL COMPANY',
+          title: 'New Virtual-Office LLC with Round-Dollar Pass-Through',
+          narrative: 'A 14-day-old consulting LLC registered at a virtual mailbox received $100,000 in round-dollar wires from two foreign entities and wired $98,000 out to a third foreign entity within 48 hours, with zero payroll or operating expenses.',
+          profile: {
+            name: 'Vanguard Synergy Advisory LLC',
+            accountType: 'Business Checking',
+            onboardingRisk: 'Medium',
+            jurisdiction: 'United States (DE)',
+            occupation: 'Management Consulting',
+            expectedActivity: '$25,000 / month'
+          },
+          transactions: [
+            { date: '2026-11-05 · TX-1001', amount: '+$50,000', counterparty: 'Nordic Crest Trading', channel: 'SWIFT Wire', jurisdiction: 'Estonia', notes: 'Ref: "Advisory Fee"' },
+            { date: '2026-11-06 · TX-1002', amount: '+$50,000', counterparty: 'Meridian Holdings Ltd', channel: 'SWIFT Wire', jurisdiction: 'Cyprus', notes: 'Ref: "Consulting"' },
+            { date: '2026-11-07 · TX-1003', amount: '-$98,000', counterparty: 'Al-Bahr General Trading', channel: 'SWIFT Wire', jurisdiction: 'UAE', notes: 'Ref: "Subcontracting"' }
+          ],
+          flags: [
+            'Newly incorporated LLC using a virtual mailbox with no physical footprint.',
+            'Exact round-dollar cross-border wires with vague "consulting" descriptions.',
+            '98% pass-through within 48 hours and zero normal business expenses.'
+          ],
+          correctRisk: 'high',
+          correctAction: 'mlro',
+          rationale: 'A newly formed entity with no operating footprint acting as a round-dollar cross-border conduit exhibits classic shell company layering indicators. Escalating to the MLRO / Compliance Investigations for urgent corporate review and SAR determination is the appropriate action.'
+        }
+      ],
+
+      medium: [
+        {
+          id: 'SRVX-M01',
+          typology: 'PEP LAYERING',
+          title: 'Government Procurement PEP — Unexplained Luxury & Real Estate',
+          narrative: 'A domestic Politically Exposed Person (PEP) working as a public procurement director (verified salary $52,000/year) received $190,000 in wires from an offshore holding company and funded luxury watches and a $110,000 condo deposit.',
+          profile: {
+            name: 'Rajeshwari Nair',
+            accountType: 'Premier Personal Account',
+            onboardingRisk: 'High (PEP)',
+            jurisdiction: 'India / Cross-Border',
+            occupation: 'Government Procurement Director',
+            expectedActivity: '$4,300 / month'
+          },
+          transactions: [
+            { date: '2026-10-12 · TX-M11', amount: '+$190,000', counterparty: 'Solstice Holdings BVI', channel: 'SWIFT Wire', jurisdiction: 'BVI', notes: 'Ref: "Family Loan"' },
+            { date: '2026-10-18 · TX-M12', amount: '-$110,000', counterparty: 'Skyline Luxury Realty', channel: 'RTGS / Wire', jurisdiction: 'IN', notes: 'Condominium down payment' },
+            { date: '2026-10-25 · TX-M13', amount: '-$34,000', counterparty: 'Geneva Horology Boutique', channel: 'Debit Card', jurisdiction: 'CH', notes: 'Luxury watch purchase' }
+          ],
+          flags: [
+            'PEP in a high-risk government procurement role (bribery/kickback exposure).',
+            'Offshore BVI inflows ($190k) vastly exceed verified $52k annual government salary.',
+            'No documented Source of Wealth (SoW) supporting luxury real estate and watches.'
+          ],
+          correctRisk: 'high',
+          correctAction: 'sar_freeze',
+          rationale: 'Under FATF Recommendation 12 and PMLA/FIU-IND PEP guidelines, unexplained offshore wealth flowing to a procurement official creates a strong presumption of corruption or bribery proceeds. Immediate SAR/STR filing and MLRO/Senior Management escalation with account restriction is required.'
+        },
+        {
+          id: 'SRVX-M02',
+          typology: 'TBML',
+          title: 'Trade-Based Money Laundering — 300% Over-Invoicing',
+          narrative: 'An electronics importer submitted three Letters of Credit (LC) totaling $1.25M over six months. Trade compliance price checks revealed unit prices were 260%–320% above global benchmark prices for identical consumer electronics.',
+          profile: {
+            name: 'Pacific Rim Electronics ImpEx',
+            accountType: 'Trade Finance & Commercial',
+            onboardingRisk: 'Medium',
+            jurisdiction: 'Singapore',
+            occupation: 'Electronics Importer',
+            expectedActivity: '$200,000 / month'
+          },
+          transactions: [
+            { date: '2026-07-14 · LC-401', amount: '$380,000', counterparty: 'Shenzhen Nova Tech', channel: 'Letter of Credit', jurisdiction: 'CN', notes: 'Unit price 260% of market' },
+            { date: '2026-09-19 · LC-402', amount: '$420,000', counterparty: 'Shenzhen Nova Tech', channel: 'Letter of Credit', jurisdiction: 'CN', notes: 'Unit price 300% of market' },
+            { date: '2026-11-11 · LC-403', amount: '$450,000', counterparty: 'Shenzhen Nova Tech', channel: 'Letter of Credit', jurisdiction: 'CN', notes: 'Unit price 320% of market' }
+          ],
+          flags: [
+            'Commercial invoices consistently inflated 260%–320% above fair market value.',
+            'Repeated pattern across 3 trade cycles with the same overseas counterparty.',
+            'Primary FATF / Wolfsberg Trade-Based Money Laundering (TBML) value transfer indicator.'
+          ],
+          correctRisk: 'high',
+          correctAction: 'sar_freeze',
+          rationale: 'Gross over-invoicing of goods is a core TBML typology used to disguise illicit cross-border value transfer or capital flight as legitimate trade. Pending trade facilities must be restricted/frozen and a SAR/STR filed citing TBML price manipulation.'
+        },
+        {
+          id: 'SRVX-M03',
+          typology: 'CRYPTO MIXER',
+          title: 'Crypto Privacy Mixer Exposure & Unlicensed P2P Off-Ramp',
+          narrative: 'A retail account received 22 domestic P2P transfers ($64,500) referencing "USDT" from unrelated senders, followed by daily max ATM cash withdrawals. Blockchain analytics linked the customer\'s wallet to a privacy mixer 2 hops upstream.',
+          profile: {
+            name: 'Devon Brooks',
+            accountType: 'Personal Checking',
+            onboardingRisk: 'Low',
+            jurisdiction: 'United States (TX)',
+            occupation: 'IT Support Technician',
+            expectedActivity: '$4,800 / month'
+          },
+          transactions: [
+            { date: '2026-11-01–14 · P2P', amount: '+$64,500', counterparty: '22x Unrelated Individuals', channel: 'Zelle / P2P', jurisdiction: 'US', notes: 'Memos: "USDT", "Crypto"' },
+            { date: '2026-11-01–14 · CHAIN', amount: '~$65,000', counterparty: 'Privacy Mixer Cluster', channel: 'On-Chain Trace', jurisdiction: 'Global', notes: '2 hops from sanctioned mixer' },
+            { date: '2026-11-02–15 · ATM', amount: '-$59,000', counterparty: 'Daily Max ATM Cash-Out', channel: 'ATM Network', jurisdiction: 'US-TX', notes: 'Rapid cash liquidation' }
+          ],
+          flags: [
+            'On-chain attribution links funds to a high-risk/sanctioned crypto privacy mixer.',
+            'Unlicensed P2P crypto-to-fiat off-ramping conducted via a personal account.',
+            'Immediate ATM cash-out completes the layering-to-integration cycle.'
+          ],
+          correctRisk: 'high',
+          correctAction: 'sar_freeze',
+          rationale: 'Direct or near-hop exposure to crypto privacy mixers combined with unlicensed P2P fiat liquidation is a severe AML and sanctions risk. Restrict the account and file a SAR/STR including wallet addresses and mixer attribution.'
+        },
+        {
+          id: 'SRVX-M04',
+          typology: 'UBO OPACITY',
+          title: 'Layered Offshore Holding Structure Buying $3.5M Real Estate',
+          narrative: 'A domestic holding company owned through 3 offshore layers (BVI → Panama → Seychelles) deposited $3.5M to buy luxury residential real estate. KYC has not yet verified the natural-person Ultimate Beneficial Owner (UBO).',
+          profile: {
+            name: 'Azure Crest Holdings LLC',
+            accountType: 'Corporate Escrow & Checking',
+            onboardingRisk: 'High',
+            jurisdiction: 'United States (FL)',
+            occupation: 'Real Estate Holding Co.',
+            expectedActivity: 'One-time $3.5M acquisition'
+          },
+          transactions: [
+            { date: '2026-10-05 · TX-M41', amount: '+$500,000', counterparty: 'Azure BVI Parent Ltd', channel: 'SWIFT Wire', jurisdiction: 'BVI', notes: 'Initial capitalization' },
+            { date: '2026-11-02 · TX-M42', amount: '+$3,000,000', counterparty: '3x Offshore Affiliates', channel: 'SWIFT Wire', jurisdiction: 'PA/SC', notes: 'Consolidated prior to closing' }
+          ],
+          flags: [
+            '3-tier offshore ownership chain across secrecy jurisdictions obscures the UBO.',
+            'High-value luxury real estate is a prime AML integration vehicle.',
+            'Natural-person UBO (>=25% ownership or control) not yet verified.'
+          ],
+          correctRisk: 'medium',
+          correctAction: 'edd',
+          rationale: 'While multi-tier offshore real estate structures are high-risk, no confirmed illicit nexus is yet proven. Under FATF Rec. 24 and FinCEN CDD/RRE rules, you must issue a formal EDD / RFI demanding certified ownership charts down to the natural-person UBO and verified Source of Wealth before allowing closing.'
+        },
+        {
+          id: 'SRVX-M05',
+          typology: 'ROUND-TRIPPING',
+          title: 'Circular Cross-Border Wires with No Shipping Docs',
+          narrative: 'A wholesaler wired $240,000 to a foreign subsidiary, which routed $238,000 through a second affiliate and wired $235,000 back to the original account within 6 days citing "cancelled orders" without bills of lading.',
+          profile: {
+            name: 'Continental Trade Corp',
+            accountType: 'Commercial Checking',
+            onboardingRisk: 'Medium',
+            jurisdiction: 'United Kingdom',
+            occupation: 'General Wholesale',
+            expectedActivity: '$150,000 / month'
+          },
+          transactions: [
+            { date: '2026-11-01 · TX-M51', amount: '-$240,000', counterparty: 'Continental Sub A', channel: 'SWIFT Wire', jurisdiction: 'Cyprus', notes: 'PO #8812 (No shipping docs)' },
+            { date: '2026-11-03 · TX-M52', amount: '$238,000', counterparty: 'Affiliate B (Intermediary)', channel: 'SWIFT Wire', jurisdiction: 'UAE', notes: 'Intermediary hop' },
+            { date: '2026-11-06 · TX-M53', amount: '+$235,000', counterparty: 'Affiliate B Refund', channel: 'SWIFT Wire', jurisdiction: 'UAE', notes: 'Ref: "Cancelled Order"' }
+          ],
+          flags: [
+            'Circular movement of funds returning to origin minus wire fees (round-tripping).',
+            'Complete absence of shipping, customs, or commercial trade documentation.',
+            'Rapid 6-day cross-border turnaround across multiple jurisdictions.'
+          ],
+          correctRisk: 'high',
+          correctAction: 'mlro',
+          rationale: 'Circular wire transfers ("round-tripping") without commercial substance are a classic layering or revenue-inflation typology. Escalating to the MLRO / Compliance Investigations for deeper network review and SAR assessment is warranted.'
+        },
+        {
+          id: 'SRVX-M06',
+          typology: 'CORRIDOR RISK',
+          title: 'Construction Payroll Account Wiring to FATF Grey-List Corridor',
+          narrative: 'A construction firm\'s payroll account began sending weekly $15,000–$22,000 international wires to 12 individuals in a FATF grey-listed jurisdiction. None of the 12 recipients appear on the firm\'s domestic payroll tax filings.',
+          profile: {
+            name: 'Ironclad Builders Inc.',
+            accountType: 'Business Payroll Account',
+            onboardingRisk: 'Medium',
+            jurisdiction: 'United States (IL)',
+            occupation: 'Commercial Construction',
+            expectedActivity: '$180,000 / month (Domestic)'
+          },
+          transactions: [
+            { date: '2026-11-01–28 · PAY', amount: '-$76,000', counterparty: '12x Foreign Individuals', channel: 'SWIFT Wire', jurisdiction: 'FATF Grey-List', notes: 'Weekly $15k–$22k batches' },
+            { date: '2026-11-28 · AUDIT', amount: '0 / 12', counterparty: 'Payroll Roster Match', channel: 'KYC Check', jurisdiction: 'US-IL', notes: 'Recipients absent from W-2/1099' }
+          ],
+          flags: [
+            'Domestic payroll account sending funds to unverified overseas individuals.',
+            'Destination is a FATF grey-listed high-risk corridor.',
+            'Recipients do not appear on domestic payroll or tax records.'
+          ],
+          correctRisk: 'medium',
+          correctAction: 'edd',
+          rationale: 'Construction firms may legitimately hire overseas engineering or drafting subcontractors, so an immediate freeze could disrupt valid operations. Conducting EDD / RFI to obtain subcontractor agreements, beneficiary IDs, and sanctions screening is the proper risk-based response.'
+        },
+        {
+          id: 'SRVX-M07',
+          typology: 'FALSE POSITIVE',
+          title: 'Verified HNW Executive RSU Liquidation for Home Purchase',
+          narrative: 'A private banking client (verified $8M net worth) received a $1.85M wire from a major regulated US brokerage and wired $1.8M to a national title company 48 hours later, providing RSU sale confirmations and the signed purchase contract.',
+          profile: {
+            name: 'Dr. Priya Subramanian',
+            accountType: 'Private Banking Checking',
+            onboardingRisk: 'Low (HNW)',
+            jurisdiction: 'United States (CA)',
+            occupation: 'VP of Engineering (Public Tech)',
+            expectedActivity: '$45,000 / month'
+          },
+          transactions: [
+            { date: '2026-11-10 · TX-M71', amount: '+$1,850,000', counterparty: 'Morgan Stanley Brokerage', channel: 'Fedwire', jurisdiction: 'US-NY', notes: 'Vested RSU equity sale' },
+            { date: '2026-11-12 · TX-M72', amount: '-$1,800,000', counterparty: 'First American Title Co.', channel: 'Fedwire', jurisdiction: 'US-CA', notes: 'Primary residence closing' }
+          ],
+          flags: [
+            'Automated large-value pass-through alert (>$1M within 72 hours).',
+            'Source of Funds independently verified by regulated brokerage RSU statement.',
+            'Counterparty is a vetted national title company backed by a signed contract.'
+          ],
+          correctRisk: 'low',
+          correctAction: 'false_positive',
+          rationale: 'Every element of this $1.8M pass-through is transparent, documented, and consistent with the verified HNW client\'s wealth profile. Close as a False Positive and retain the brokerage and closing documents.'
+        },
+        {
+          id: 'SRVX-M08',
+          typology: 'NPO / TF RISK',
+          title: 'Charity Collecting Anonymous Cash & Wiring Near Conflict Zone',
+          narrative: 'A newly registered non-profit collected $85,000 in anonymous cash over 3 weeks and wired $82,000 to an unregistered personal account in a town bordering an active conflict zone with known terrorist group presence.',
+          profile: {
+            name: 'Global Relief Hands NPO',
+            accountType: 'Non-Profit Checking',
+            onboardingRisk: 'High',
+            jurisdiction: 'United Kingdom',
+            occupation: 'Charitable Organization',
+            expectedActivity: '$10,000 / month'
+          },
+          transactions: [
+            { date: '2026-11-01–20 · CASH', amount: '+$85,000', counterparty: 'Anonymous Cash Deposits', channel: 'Branch Cash', jurisdiction: 'UK', notes: 'No donor ledger maintained' },
+            { date: '2026-11-21 · TX-M82', amount: '-$82,000', counterparty: 'A. Karim (Personal Acct)', channel: 'SWIFT Wire', jurisdiction: 'Conflict Border', notes: 'Unvetted personal beneficiary' }
+          ],
+          flags: [
+            'Anonymous cash collection with zero donor transparency.',
+            'Funds wired to an unvetted personal account rather than a licensed humanitarian NGO.',
+            'Acute Terrorist Financing (TF) vulnerability under FATF Recommendation 8.'
+          ],
+          correctRisk: 'high',
+          correctAction: 'sar_freeze',
+          rationale: 'Non-profits operating near conflict zones are high-priority Terrorist Financing vectors under FATF Rec. 8. Anonymous cash paired with wires to a personal account near a conflict zone requires immediate freezing/restriction and a high-priority SAR/STR.'
+        },
+        {
+          id: 'SRVX-M09',
+          typology: 'TRADE FRAUD / TBML',
+          title: 'Phantom Shipment — Duplicate Bill of Lading',
+          narrative: 'A post-transaction audit revealed a commodities trader submitted the exact same Bill of Lading (B/L) to two banks to finance a $620,000 copper shipment. Maritime AIS tracking proved the named cargo vessel was in dry dock on the stated sailing date.',
+          profile: {
+            name: 'Helios Metals Trading Ltd',
+            accountType: 'Trade Finance Facility',
+            onboardingRisk: 'Medium',
+            jurisdiction: 'United Arab Emirates',
+            occupation: 'Metals & Commodities Trader',
+            expectedActivity: '$500,000 / month'
+          },
+          transactions: [
+            { date: '2026-10-14 · TF-901', amount: '$620,000', counterparty: 'Copper Cathode Drawdown', channel: 'Trade Finance', jurisdiction: 'AE', notes: 'B/L #MSCU-8841920' },
+            { date: '2026-11-04 · AIS', amount: 'N/A', counterparty: 'Vessel AIS Verification', channel: 'Maritime Intel', jurisdiction: 'Global', notes: 'Vessel in dry dock — no voyage' }
+          ],
+          flags: [
+            'Duplicate Bill of Lading used for double-financing fraud across two banks.',
+            'Independent AIS maritime data proves the shipment never occurred (phantom shipment).',
+            'Severe Trade Finance Fraud and TBML indicators.'
+          ],
+          correctRisk: 'high',
+          correctAction: 'sar_freeze',
+          rationale: 'Phantom shipments and duplicate Bills of Lading are conclusive evidence of Trade Finance Fraud and TBML. Immediately freeze remaining credit facilities, escalate to Legal/MLRO, and file a SAR/STR.'
+        },
+        {
+          id: 'SRVX-M10',
+          typology: 'SANCTIONS SCREENING',
+          title: 'Partial Name Match on Wire to Dual-Use Goods Supplier',
+          narrative: 'An industrial manufacturer initiated a $95,000 wire to "Volga Precision Optics" in Kazakhstan for optical sensors. Screening flagged a 88% fuzzy match to a sanctioned Russian defense entity with a similar name, though corporate registry shows a different tax ID.',
+          profile: {
+            name: 'Midwest Automation Corp',
+            accountType: 'Commercial Operating',
+            onboardingRisk: 'Low',
+            jurisdiction: 'United States (MI)',
+            occupation: 'Industrial Robotics Mfg.',
+            expectedActivity: '$400,000 / month'
+          },
+          transactions: [
+            { date: '2026-11-22 · TX-M101', amount: '-$95,000', counterparty: 'Volga Precision Optics LLP', channel: 'SWIFT Wire', jurisdiction: 'KZ', notes: 'Optical sensors (Dual-use)' }
+          ],
+          flags: [
+            '88% sanctions fuzzy match to an OFAC-designated Russian defense entity.',
+            'Optical sensors are controlled dual-use goods with high transshipment risk via Kazakhstan.',
+            'Different tax ID means it is not yet a confirmed true match, but cannot be auto-cleared.'
+          ],
+          correctRisk: 'medium',
+          correctAction: 'mlro',
+          rationale: 'Dual-use goods routed through known transshipment hubs (Kazakhstan) with an 88% sanctions fuzzy match cannot be cleared at L1 nor immediately blocked without verification. Escalate to the MLRO / Sanctions Compliance Officer for UBO and end-user certificate review.'
+        }
+      ],
+
+      hard: [
+        {
+          id: 'SRVX-H01',
+          typology: 'SANCTIONS EVASION',
+          title: 'State-Sponsored Sanctions Evasion via 4-Hop Jurisdiction Routing',
+          narrative: 'Over 6 months, $47M in corporate payments hopped through four clean jurisdictions (SG → UK → UAE → US) with facially clean KYC. Graph intelligence revealed the originating entities share nominee directors with an OFAC-sanctioned defense network.',
+          profile: {
+            name: 'Meridian Pacific Logistics (Correspondent)',
+            accountType: 'Correspondent Vostro Account',
+            onboardingRisk: 'High',
+            jurisdiction: 'Multi-Jurisdictional (SG/UK/AE)',
+            occupation: 'Cross-Border Logistics Network',
+            expectedActivity: '$8M / month'
+          },
+          transactions: [
+            { date: '2026-06–11 · CORR', amount: '$47,000,000', counterparty: '4-Hop Layered Wires', channel: 'SWIFT CB', jurisdiction: 'SG→UK→AE→US', notes: 'Facially clean invoices' },
+            { date: '2026-11-19 · INTEL', amount: 'N/A', counterparty: 'Graph / FIU Link', channel: 'OSINT / Graph', jurisdiction: 'Global', notes: 'Shared directors w/ OFAC entity' }
+          ],
+          flags: [
+            '4-hop routing through clean financial centers to strip sanctioned originators.',
+            'Shared nominee directors link originating shells to an OFAC-sanctioned network.',
+            'Strict liability applies under OFAC 50% Rule and global sanctions regimes.'
+          ],
+          correctRisk: 'high',
+          correctAction: 'sar_freeze',
+          rationale: 'This is a sophisticated state-sponsored sanctions evasion network using jurisdiction hopping and facially clean KYC. Under OFAC strict liability, all pending funds touching the network must be immediately blocked/frozen, reported to OFAC within 10 business days, and accompanied by a comprehensive SAR/STR.'
+        },
+        {
+          id: 'SRVX-H02',
+          typology: 'BMPE / HAWALA',
+          title: 'Textiles Firm Acting as BMPE / Hawala Settlement Hub',
+          narrative: 'A domestic textiles firm received 48 unrelated cash and check deposits across 9 US states ($910,000), then wired $890,000 to Asian electronics exporters—despite zero electronics inventory ever entering its warehouse.',
+          profile: {
+            name: 'Silky Way Textiles LLC',
+            accountType: 'Commercial Checking',
+            onboardingRisk: 'Medium',
+            jurisdiction: 'United States (FL)',
+            occupation: 'Wholesale Textiles',
+            expectedActivity: '$120,000 / month'
+          },
+          transactions: [
+            { date: '2026-Q3 · DEP', amount: '+$910,000', counterparty: '48x Unrelated Depositors', channel: 'Multi-State Cash/Chk', jurisdiction: '9 US States', notes: 'No link to textile buyers' },
+            { date: '2026-Q3 · WIRE', amount: '-$890,000', counterparty: '6x Asian Electronics Exporters', channel: 'SWIFT Wire', jurisdiction: 'HK/CN', notes: 'Mismatched industry goods' }
+          ],
+          flags: [
+            'Third-party domestic cash collection funding unrelated foreign electronics exports.',
+            'Complete mismatch between KYC business (textiles) and wires (electronics).',
+            'Classic Black Market Peso Exchange (BMPE) / Hawala IVTS mirror settlement.'
+          ],
+          correctRisk: 'high',
+          correctAction: 'sar_freeze',
+          rationale: 'This is a textbook Informal Value Transfer System (IVTS / Hawala) and Black Market Peso Exchange (BMPE) settlement hub used to launder cartel or illicit domestic cash into foreign trade goods. File a detailed SAR/STR and restrict/exit the account.'
+        },
+        {
+          id: 'SRVX-H03',
+          typology: 'MIRROR TRADING',
+          title: 'Offshore Mirror Trading in Dual-Listed Blue-Chip Equities',
+          narrative: 'Over 4 months, an offshore client repeatedly bought dual-listed equities in restricted local currency while a related London shell simultaneously sold identical share volumes in USD at a ~2% loss, converting $18.5M.',
+          profile: {
+            name: 'Vostok Capital Partners Ltd',
+            accountType: 'Institutional Prime Brokerage',
+            onboardingRisk: 'High',
+            jurisdiction: 'Cyprus / UK',
+            occupation: 'Proprietary Trading Fund',
+            expectedActivity: '$5M / month'
+          },
+          transactions: [
+            { date: '2026-08–11 · BUY', amount: '$18,900,000', counterparty: 'Offshore Desk (Local CCY)', channel: 'Equity Trade', jurisdiction: 'Restricted', notes: 'Dual-listed blue-chip stock' },
+            { date: '2026-08–11 · SELL', amount: '$18,500,000', counterparty: 'London Shell B (USD)', channel: 'Equity Trade', jurisdiction: 'UK', notes: 'Simultaneous offsetting sale' }
+          ],
+          flags: [
+            'Simultaneous offsetting buy/sell orders in dual-listed equities (mirror trading).',
+            'Willing acceptance of ~2% economic loss to convert restricted currency into USD.',
+            'Shared beneficial ownership between offshore buyer and London seller.'
+          ],
+          correctRisk: 'high',
+          correctAction: 'sar_freeze',
+          rationale: 'Mirror trading is a premier securities-based money laundering and capital flight typology. Consistently absorbing economic losses to move $18.5M across borders requires immediate trading restriction, MLRO/Markets Compliance escalation, and SAR/STR filing.'
+        },
+        {
+          id: 'SRVX-H04',
+          typology: 'MARITIME AIS SPOOFING',
+          title: 'AIS Transponder Dark Activity & Ship-to-Ship Oil Transfer',
+          narrative: 'A commodity trader financed a $6.8M fuel oil cargo declared as Malaysian origin. Satellite AIS checks revealed the tanker turned off its transponder for 5 days near sanctioned waters and conducted an unscheduled ship-to-ship (STS) transfer.',
+          profile: {
+            name: 'Orion Maritime Energy Pte',
+            accountType: 'Commodity Trade Finance',
+            onboardingRisk: 'High',
+            jurisdiction: 'Singapore',
+            occupation: 'Petroleum Trading',
+            expectedActivity: '$10M / month'
+          },
+          transactions: [
+            { date: '2026-11-02 · AIS', amount: 'N/A', counterparty: 'MV Ocean Star (IMO 9412881)', channel: 'Satellite AIS', jurisdiction: 'Sanctioned Waters', notes: 'Transponder dark for 5 days' },
+            { date: '2026-11-08 · STS', amount: '$6,800,000', counterparty: 'Unscheduled STS Transfer', channel: 'Open Sea', jurisdiction: 'Strait of Malacca', notes: 'Cargo origin masked as MY' },
+            { date: '2026-11-15 · LC', amount: '$6,800,000', counterparty: 'Pending LC Settlement', channel: 'Trade Ops', jurisdiction: 'SG', notes: 'Awaiting bank payout' }
+          ],
+          flags: [
+            'Deliberate AIS disablement ("going dark") near sanctioned territorial waters.',
+            'Unscheduled open-sea ship-to-ship (STS) transfer to disguise sanctioned oil.',
+            'Pending $6.8M LC settlement creates immediate sanctions breach exposure.'
+          ],
+          correctRisk: 'high',
+          correctAction: 'sar_freeze',
+          rationale: 'AIS manipulation and covert STS transfers are textbook maritime sanctions evasion tactics highlighted by OFAC and UN Advisories. Immediately freeze/reject the pending $6.8M LC payout, escalate to Global Sanctions/MLRO, and file a SAR/STR.'
+        },
+        {
+          id: 'SRVX-H05',
+          typology: 'RANSOMWARE / CRYPTO',
+          title: 'Ransomware Proceeds via Cross-Chain Bridges & OTC Broker',
+          narrative: 'An unregulated crypto OTC broker received $2.1M in fiat wires from three exchanges. Blockchain intelligence traced the crypto to a ransomware wallet that executed 4 rapid chain-hops (BTC → XMR → ETH → USDC) before fiat settlement.',
+          profile: {
+            name: 'BitVault OTC Desk LLC',
+            accountType: 'Corporate Checking',
+            onboardingRisk: 'High',
+            jurisdiction: 'United States (WY)',
+            occupation: 'Unregistered Crypto OTC',
+            expectedActivity: '$250,000 / month'
+          },
+          transactions: [
+            { date: '2026-11-16 · CHAIN', amount: '~$2,150,000', counterparty: 'Ransomware Cluster', channel: 'Cross-Chain', jurisdiction: 'Global', notes: 'BTC → XMR → ETH → USDC' },
+            { date: '2026-11-17 · FIAT', amount: '+$2,100,000', counterparty: '3x Crypto Exchanges', channel: 'Fedwire', jurisdiction: 'US', notes: 'Settled to OTC bank account' },
+            { date: '2026-11-18 · OUT', amount: '-$2,050,000', counterparty: 'Offshore Shell (Pending)', channel: 'SWIFT Wire', jurisdiction: 'BVI', notes: 'Pending offshore cash-out' }
+          ],
+          flags: [
+            'Confirmed blockchain attribution to a known ransomware extortion cluster.',
+            'Chain-hopping via privacy coin (Monero/XMR) to break on-chain audit trail.',
+            'Pending $2.05M offshore wire requires immediate interdiction.'
+          ],
+          correctRisk: 'high',
+          correctAction: 'sar_freeze',
+          rationale: 'Ransomware proceeds laundered via chain-hopping and nested OTC brokers are a top FinCEN cyber-AML priority. Freeze the pending $2.05M wire immediately, restrict the account, and file a Cyber/Ransomware SAR.'
+        },
+        {
+          id: 'SRVX-H06',
+          typology: 'SYNTHETIC ID RING',
+          title: '8-Account Synthetic Identity & Deepfake eKYC Bust-Out Ring',
+          narrative: 'Eight digital accounts passed eKYC using real national IDs paired with fabricated names and AI deepfake selfies. After 90 days of small circular ACH "credit-building" transfers, all 8 simultaneously maxed out $25k credit lines and wired $200k offshore.',
+          profile: {
+            name: '8 Linked Retail Profiles (Ring #44)',
+            accountType: 'Digital Checking + Credit Line',
+            onboardingRisk: 'Low (Bypassed)',
+            jurisdiction: 'United States (Multi-State)',
+            occupation: 'Various Fabricated Profiles',
+            expectedActivity: '$3,000 / month each'
+          },
+          transactions: [
+            { date: '2026-08–10 · ACH', amount: '$12,000', counterparty: 'Circular ACH Seasoning', channel: 'ACH', jurisdiction: 'US', notes: '90-day credit-building phase' },
+            { date: '2026-11-14 · BUST', amount: '-$200,000', counterparty: '8x $25k Credit Bust-Out', channel: 'SWIFT Wire', jurisdiction: 'Offshore', notes: 'Synchronized within 18 mins' }
+          ],
+          flags: [
+            'Real national ID numbers combined with fabricated identities (Synthetic ID).',
+            'AI deepfake selfies bypassed initial liveness verification.',
+            'Synchronized 90-day seasoning followed by simultaneous $200k bust-out.'
+          ],
+          correctRisk: 'high',
+          correctAction: 'sar_freeze',
+          rationale: 'Organized synthetic identity fraud ("Frankenstein IDs") using deepfakes and synchronized bust-outs is a severe fraud-to-AML threat. Immediately freeze all 8 linked accounts, file a consolidated SAR/STR, and alert Cyber/eKYC Engineering.'
+        },
+        {
+          id: 'SRVX-H07',
+          typology: 'COMPLEX FALSE POSITIVE',
+          title: 'Multinational Corporate Treasury Zero-Balance Sweep',
+          narrative: 'A Fortune 500 pharmaceutical subsidiary triggered a high-velocity layering alert after executing daily $12M–$18M automated sweeps across 6 European and US accounts. Review confirms a documented notional cash-pooling agreement with the listed parent.',
+          profile: {
+            name: 'AstraBio Pharma US Inc.',
+            accountType: 'Global Treasury Liquidity Pool',
+            onboardingRisk: 'Low (Listed Parent)',
+            jurisdiction: 'US / EU / UK',
+            occupation: 'Public Pharmaceutical Group',
+            expectedActivity: '$15M / day (Treasury Sweeps)'
+          },
+          transactions: [
+            { date: '2026-11-18 · SWP1', amount: '+$14,200,000', counterparty: 'AstraBio Ireland Treasury', channel: 'SEPA / SWIFT', jurisdiction: 'IE → US', notes: 'Automated ZBA cash pool' },
+            { date: '2026-11-18 · SWP2', amount: '-$14,200,000', counterparty: 'AstraBio Global Master', channel: 'Fedwire', jurisdiction: 'US', notes: 'End-of-day liquidity sweep' }
+          ],
+          flags: [
+            'High-velocity pass-through rule triggered ($14.2M in/out same day).',
+            'Parent company is publicly listed on NYSE/LSE with audited financials.',
+            'Executed under an approved Zero-Balance Account (ZBA) treasury pooling agreement.'
+          ],
+          correctRisk: 'low',
+          correctAction: 'false_positive',
+          rationale: 'Sophisticated analysts must recognize legitimate corporate treasury management. Automated Zero-Balance Account (ZBA) cash sweeps between regulated, publicly listed subsidiaries under a documented pooling agreement are benign. Close as a False Positive and recommend threshold tuning.'
+        },
+        {
+          id: 'SRVX-H08',
+          typology: 'BEARER SHARES / UBO',
+          title: '5-Tier Maritime Group with Bearer Shares Seeking $12M Credit',
+          narrative: 'A maritime logistics group structured across 5 jurisdictions (including Cyprus nominees, a Jersey discretionary trust, and a Panama parent with historical bearer shares) demanded urgent activation of a $12M credit line while refusing to name the trust settlor.',
+          profile: {
+            name: 'Poseidon Maritime Group SA',
+            accountType: 'Institutional Credit Facility',
+            onboardingRisk: 'High',
+            jurisdiction: 'Panama / Cyprus / Jersey',
+            occupation: 'Maritime Shipping',
+            expectedActivity: '$12M Credit Line'
+          },
+          transactions: [
+            { date: '2026-11-20 · KYC', amount: '$12,000,000', counterparty: 'Credit Activation Request', channel: 'Corp Banking', jurisdiction: 'PA/CY/JE', notes: 'Bearer shares + unnamed settlor' }
+          ],
+          flags: [
+            'Historical bearer shares present extreme anonymity risk under FATF Rec. 24.',
+            'Nominee directors and trust refuse to disclose natural-person settlor/UBO.',
+            'High-pressure demand for immediate $12M credit activation prior to CDD.'
+          ],
+          correctRisk: 'high',
+          correctAction: 'mlro',
+          rationale: 'Under FATF Recommendations 10 and 24, an institution must never onboard or extend credit when bearer shares and nominee/trust structures prevent UBO verification. Escalate immediately to the MLRO / Compliance Committee to reject/halt onboarding.'
+        },
+        {
+          id: 'SRVX-H09',
+          typology: 'HIGH-VALUE ART / PEP',
+          title: 'Foreign PEP Family Laundering Bribes via Private Art Auction',
+          narrative: 'An offshore art shell wired $4.2M for a contemporary painting at a private auction and resold it 4 months later for $4.1M to a second offshore shell. OSINT and leaked registry data link both shells to relatives of a sanctioned foreign energy minister.',
+          profile: {
+            name: 'Aurelia Fine Arts Holdings',
+            accountType: 'Private Wealth Advisory',
+            onboardingRisk: 'High',
+            jurisdiction: 'British Virgin Islands',
+            occupation: 'Art Investment Vehicle',
+            expectedActivity: '$1M / year'
+          },
+          transactions: [
+            { date: '2026-07-10 · ART1', amount: '-$4,200,000', counterparty: 'Geneva Private Auction', channel: 'SWIFT Wire', jurisdiction: 'CH', notes: 'Contemporary painting purchase' },
+            { date: '2026-11-12 · ART2', amount: '+$4,100,000', counterparty: 'Veridian Art Shell B', channel: 'SWIFT Wire', jurisdiction: 'CY', notes: 'OSINT: Both linked to PEP family' }
+          ],
+          flags: [
+            'High-value art used for rapid purchase and private resale at minimal loss.',
+            'OSINT links both buyer and seller shells to a sanctioned foreign PEP\'s family.',
+            'Subjective art valuation and private auction opacity mask bribe integration.'
+          ],
+          correctRisk: 'high',
+          correctAction: 'sar_freeze',
+          rationale: 'High-value art transactions between two offshore shells linked via OSINT to a sanctioned foreign PEP\'s family represent classic kleptocracy laundering and potential sanctions evasion. Restrict the account, escalate to Sanctions/MLRO, and file a SAR/STR.'
+        },
+        {
+          id: 'SRVX-H10',
+          typology: 'COMPLEX EDD',
+          title: 'Sovereign-Backed Infrastructure Joint Venture SPV',
+          narrative: 'Two publicly listed European engineering firms and a developing-market state infrastructure fund routed $28M through a new Singapore SPV for a World Bank co-financed solar grid. PEP board members triggered an automated high-risk alert.',
+          profile: {
+            name: 'HelioGrid ASEAN SPV Pte',
+            accountType: 'Project Finance Escrow',
+            onboardingRisk: 'High (PEP Board)',
+            jurisdiction: 'Singapore / ASEAN',
+            occupation: 'Renewable Infrastructure SPV',
+            expectedActivity: '$28M Project Tranches'
+          },
+          transactions: [
+            { date: '2026-11-01 · TR1', amount: '+$14,000,000', counterparty: 'Siemens/EU Consortium', channel: 'SWIFT Wire', jurisdiction: 'DE/FR', notes: 'Listed engineering equity' },
+            { date: '2026-11-05 · TR2', amount: '+$14,000,000', counterparty: 'State Fund + World Bank', channel: 'SWIFT Wire', jurisdiction: 'Multilateral', notes: 'Co-financed solar grid' }
+          ],
+          flags: [
+            'New offshore SPV with state-owned / PEP board representation.',
+            'Large $28M cross-border flows involving a developing jurisdiction.',
+            'Strong mitigating factors: Listed EU partners and World Bank co-financing on file.'
+          ],
+          correctRisk: 'medium',
+          correctAction: 'edd',
+          rationale: 'Applying a calibrated Risk-Based Approach is essential in advanced AML. While PEP board members and an offshore SPV prevent this from being Low Risk, the presence of listed European partners and multilateral World Bank co-financing means it requires structured EDD & Senior Management sign-off rather than a premature SAR or freeze.'
+        }
+      ]
+    };
+
+    /* ==========================================================================
+       STATE & DOM REFERENCES
+       ========================================================================== */
+    const state = {
+      tier: null,
+      cases: [],
+      index: 0,
+      selectedRisk: null,
+      selectedAction: null,
+      submitted: false,
+      totalPoints: 0,
+      history: [] // { caseObj, userRisk, userAction, reasoning, riskPts, actionPts, totalPts }
+    };
+
+    const $ = id => document.getElementById(id);
+
+    const els = {
+      home: $('home'),
+      study: $('study'),
+      results: $('results'),
+      brandHomeBtn: $('brandHomeBtn'),
+      headerStatus: $('headerStatus'),
+      hdrTierPill: $('hdrTierPill'),
+      hdrCaseCounter: $('hdrCaseCounter'),
+      hdrScore: $('hdrScore'),
+      hdrProgressTrack: $('hdrProgressTrack'),
+      hdrProgressFill: $('hdrProgressFill'),
+      caseId: $('caseId'),
+      caseTypology: $('caseTypology'),
+      caseDiffBadge: $('caseDiffBadge'),
+      caseTitle: $('caseTitle'),
+      caseNarrative: $('caseNarrative'),
+      profileGrid: $('profileGrid'),
+      txBody: $('txBody'),
+      flagsList: $('flagsList'),
+      riskGroup: $('riskGroup'),
+      actionGroup: $('actionGroup'),
+      reasoningInput: $('reasoningInput'),
+      submitBtn: $('submitBtn'),
+      evalPanel: $('evalPanel'),
+      evalRingFg: $('evalRingFg'),
+      evalScoreNum: $('evalScoreNum'),
+      evalHeading: $('evalHeading'),
+      evalRiskPts: $('evalRiskPts'),
+      evalActionPts: $('evalActionPts'),
+      cmpUserRisk: $('cmpUserRisk'),
+      cmpUserAction: $('cmpUserAction'),
+      cmpBenchRisk: $('cmpBenchRisk'),
+      cmpBenchAction: $('cmpBenchAction'),
+      evalRationale: $('evalRationale'),
+      nextCaseBtn: $('nextCaseBtn'),
+      resTierBadge: $('resTierBadge'),
+      resRingFg: $('resRingFg'),
+      resPct: $('resPct'),
+      resProficiency: $('resProficiency'),
+      resDesc: $('resDesc'),
+      statOverall: $('statOverall'),
+      statRiskAcc: $('statRiskAcc'),
+      statActionAcc: $('statActionAcc'),
+      statCompleted: $('statCompleted'),
+      reviewAccordion: $('reviewAccordion'),
+      retryTierBtn: $('retryTierBtn'),
+      tryAnotherBtn: $('tryAnotherBtn'),
+      returnHomeBtn: $('returnHomeBtn'),
+      confirmModal: $('confirmModal'),
+      modalCancelBtn: $('modalCancelBtn'),
+      modalConfirmBtn: $('modalConfirmBtn')
+    };
+
+    /* ==========================================================================
+       SCREEN NAVIGATION
+       ========================================================================== */
+    function showScreen(name) {
+      els.home.classList.remove('active');
+      els.study.classList.remove('active');
+      els.results.classList.remove('active');
+      els[name].classList.add('active');
+
+      const inStudy = name === 'study';
+      els.headerStatus.style.display = inStudy ? 'flex' : 'none';
+      els.hdrProgressTrack.classList.toggle('active', inStudy);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startTier(tier) {
+      state.tier = tier;
+      state.cases = SCENARIOS[tier];
+      state.index = 0;
+      state.totalPoints = 0;
+      state.history = [];
+      els.hdrTierPill.className = `hdr-pill ${tier}`;
+      els.hdrTierPill.textContent = tier.toUpperCase();
+      els.hdrScore.textContent = '0';
+      renderCase();
+      showScreen('study');
+    }
+
+    function resetToHome() {
+      state.tier = null;
+      state.history = [];
+      state.totalPoints = 0;
+      els.confirmModal.classList.remove('open');
+      showScreen('home');
+    }
+
+    /* ==========================================================================
+       RENDER CASE
+       ========================================================================== */
+    function renderCase() {
+      const c = state.cases[state.index];
+      state.selectedRisk = null;
+      state.selectedAction = null;
+      state.submitted = false;
+
+      const numStr = String(state.index + 1).padStart(2, '0');
+      els.hdrCaseCounter.textContent = `Case ${numStr} / ${state.cases.length}`;
+      els.hdrProgressFill.style.width = `${((state.index + 1) / state.cases.length) * 100}%`;
+
+      els.caseId.textContent = c.id;
+      els.caseTypology.textContent = c.typology;
+      els.caseDiffBadge.className = `hdr-pill ${state.tier}`;
+      els.caseDiffBadge.textContent = `${state.tier.toUpperCase()} TIER`;
+      els.caseTitle.textContent = c.title;
+      els.caseNarrative.textContent = c.narrative;
+
+      // Customer Profile Metadata Grid
+      const p = c.profile;
+      els.profileGrid.innerHTML = `
+        <div class="profile-item"><span class="profile-label">Customer Name</span><span class="profile-value">${p.name}</span></div>
+        <div class="profile-item"><span class="profile-label">Account Type</span><span class="profile-value">${p.accountType}</span></div>
+        <div class="profile-item"><span class="profile-label">Onboarding Risk</span><span class="profile-value">${p.onboardingRisk}</span></div>
+        <div class="profile-item"><span class="profile-label">Jurisdiction</span><span class="profile-value">${p.jurisdiction}</span></div>
+        <div class="profile-item"><span class="profile-label">Occupation / Business</span><span class="profile-value">${p.occupation}</span></div>
+        <div class="profile-item"><span class="profile-label">Expected Activity</span><span class="profile-value">${p.expectedActivity}</span></div>
+      `;
+
+      // Transactions Table
+      els.txBody.innerHTML = c.transactions.map(t => `
+        <tr>
+          <td class="mono">${t.date}</td>
+          <td class="amt">${t.amount}</td>
+          <td>${t.counterparty}</td>
+          <td class="mono">${t.channel}</td>
+          <td class="mono">${t.jurisdiction}</td>
+          <td>${t.notes}</td>
+        </tr>
+      `).join('');
+
+      // Red Flags
+      els.flagsList.innerHTML = c.flags.map(f => `<li>${f}</li>`).join('');
+
+      // Reset Controls
+      els.riskGroup.querySelectorAll('.risk-btn').forEach(b => {
+        b.classList.remove('selected');
+        b.disabled = false;
+      });
+      els.actionGroup.querySelectorAll('.action-btn').forEach(b => {
+        b.classList.remove('selected');
+        b.disabled = false;
+      });
+      els.reasoningInput.value = '';
+      els.reasoningInput.disabled = false;
+      els.submitBtn.disabled = true;
+      els.evalPanel.classList.remove('visible');
+    }
+
+    function updateSubmitState() {
+      els.submitBtn.disabled = !(state.selectedRisk && state.selectedAction) || state.submitted;
+    }
+
+    /* ==========================================================================
+       SCORING (50 PTS RISK + 50 PTS ACTION WITH ADJACENT PARTIAL CREDIT)
+       ========================================================================== */
+    function evaluateDecision(c, userRisk, userAction) {
+      const rDiff = Math.abs(RISK_ORDER.indexOf(userRisk) - RISK_ORDER.indexOf(c.correctRisk));
+      const riskPts = rDiff === 0 ? 50 : (rDiff === 1 ? 25 : 0);
+
+      const aDiff = Math.abs(ACTION_ORDER.indexOf(userAction) - ACTION_ORDER.indexOf(c.correctAction));
+      const actionPts = aDiff === 0 ? 50 : (aDiff === 1 ? 25 : 0);
+
+      return { riskPts, actionPts, totalPts: riskPts + actionPts };
+    }
+
+    function submitEvaluation() {
+      if (state.submitted || !state.selectedRisk || !state.selectedAction) return;
+      state.submitted = true;
+
+      const c = state.cases[state.index];
+      const scores = evaluateDecision(c, state.selectedRisk, state.selectedAction);
+      const reasoning = els.reasoningInput.value.trim();
+
+      // Lock inputs
+      els.riskGroup.querySelectorAll('.risk-btn').forEach(b => b.disabled = true);
+      els.actionGroup.querySelectorAll('.action-btn').forEach(b => b.disabled = true);
+      els.reasoningInput.disabled = true;
+      els.submitBtn.disabled = true;
+
+      state.totalPoints += scores.totalPts;
+      els.hdrScore.textContent = state.totalPoints;
+
+      state.history.push({
+        caseObj: c,
+        userRisk: state.selectedRisk,
+        userAction: state.selectedAction,
+        reasoning,
+        ...scores
+      });
+
+      // Populate Evaluation Panel
+      els.evalScoreNum.textContent = scores.totalPts;
+      els.evalRiskPts.textContent = `Risk: ${scores.riskPts}/50`;
+      els.evalActionPts.textContent = `Action: ${scores.actionPts}/50`;
+
+      if (scores.totalPts === 100) els.evalHeading.textContent = 'Exact Regulatory Match';
+      else if (scores.totalPts >= 75) els.evalHeading.textContent = 'Strong Alignment';
+      else if (scores.totalPts >= 50) els.evalHeading.textContent = 'Partial Alignment';
+      else els.evalHeading.textContent = 'Calibration Needed';
+
+      // Animate SVG ring (circumference = 2 * PI * 31 = 194.78)
+      const circ = 194.78;
+      els.evalRingFg.style.strokeDashoffset = circ;
+      requestAnimationFrame(() => {
+        els.evalRingFg.style.strokeDashoffset = circ - (scores.totalPts / 100) * circ;
+      });
+
+      els.cmpUserRisk.textContent = RISK_LABELS[state.selectedRisk];
+      els.cmpUserAction.textContent = ACTION_LABELS[state.selectedAction];
+      els.cmpBenchRisk.textContent = RISK_LABELS[c.correctRisk];
+      els.cmpBenchAction.textContent = ACTION_LABELS[c.correctAction];
+      els.evalRationale.textContent = c.rationale;
+
+      els.nextCaseBtn.textContent = (state.index === state.cases.length - 1)
+        ? 'View Final Results →'
+        : 'Next Case →';
+
+      els.evalPanel.classList.add('visible');
+      setTimeout(() => {
+        els.evalPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    }
+
+    function nextCase() {
+      if (state.index < state.cases.length - 1) {
+        state.index++;
+        renderCase();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        renderResults();
+        showScreen('results');
+      }
+    }
+
+    /* ==========================================================================
+       RESULTS DASHBOARD
+       ========================================================================== */
+    function renderResults() {
+      const total = state.history.length;
+      const pct = Math.round(state.totalPoints / total);
+      const riskExact = state.history.filter(h => h.riskPts === 50).length;
+      const actionExact = state.history.filter(h => h.actionPts === 50).length;
+
+      els.resTierBadge.textContent = `${state.tier.toUpperCase()} TIER COMPLETE`;
+      els.resPct.textContent = `${pct}%`;
+      els.statOverall.textContent = `${pct}%`;
+      els.statRiskAcc.textContent = `${Math.round((riskExact / total) * 100)}%`;
+      els.statActionAcc.textContent = `${Math.round((actionExact / total) * 100)}%`;
+      els.statCompleted.textContent = `${total} / ${total}`;
+
+      let prof, desc;
+      if (pct >= 85) {
+        prof = 'Lead AML Investigator';
+        desc = 'Exceptional regulatory judgment. You accurately identified complex typologies, calibrated risk ratings, and selected decisive compliance actions.';
+      } else if (pct >= 70) {
+        prof = 'Senior Compliance Analyst';
+        desc = 'Strong analytical performance across real-world KYC and AML scenarios. Review any partial matches below to refine escalation thresholds.';
+      } else if (pct >= 50) {
+        prof = 'Compliance Associate';
+        desc = 'Solid foundational awareness with room to sharpen distinctions between EDD requests, MLRO escalations, and immediate SAR/freeze actions.';
+      } else {
+        prof = 'Needs Further Calibration';
+        desc = 'Review the regulatory rationales below and retry this tier to build confidence in core FATF, BSA/FinCEN, and FIU-IND compliance standards.';
+      }
+
+      els.resProficiency.textContent = prof;
+      els.resDesc.textContent = desc;
+
+      // Animate Results Ring (circumference = 2 * PI * 58 = 364.42)
+      const circ = 364.42;
+      els.resRingFg.style.strokeDashoffset = circ;
+      requestAnimationFrame(() => {
+        els.resRingFg.style.strokeDashoffset = circ - (pct / 100) * circ;
+      });
+
+      // Case-by-case accordion
+      els.reviewAccordion.innerHTML = state.history.map(h => {
+        const statusCls = h.totalPts === 100 ? 'pass' : (h.totalPts >= 50 ? 'partial' : 'miss');
+        const statusLbl = h.totalPts === 100 ? 'PASS' : (h.totalPts >= 50 ? 'PARTIAL' : 'MISS');
+        return `
+          <div class="acc-item">
+            <button type="button" class="acc-head">
+              <div class="acc-left">
+                <span class="acc-id">${h.caseObj.id}</span>
+                <span class="acc-title">${h.caseObj.title}</span>
+              </div>
+              <div class="acc-right">
+                <span class="status-tag ${statusCls}">${statusLbl} · ${h.totalPts}/100</span>
+              </div>
+            </button>
+            <div class="acc-body">
+              <div class="compare-grid" style="margin-bottom: 12px;">
+                <div class="compare-box">
+                  <div class="compare-box-title">Your Assessment</div>
+                  <div class="compare-row"><span>Risk</span><strong>${RISK_LABELS[h.userRisk]}</strong></div>
+                  <div class="compare-row"><span>Action</span><strong>${ACTION_LABELS[h.userAction]}</strong></div>
+                </div>
+                <div class="compare-box">
+                  <div class="compare-box-title">Expert Benchmark</div>
+                  <div class="compare-row"><span>Risk</span><strong>${RISK_LABELS[h.caseObj.correctRisk]}</strong></div>
+                  <div class="compare-row"><span>Action</span><strong>${ACTION_LABELS[h.caseObj.correctAction]}</strong></div>
+                </div>
+              </div>
+              <p style="color: var(--text-body); line-height: 1.65;"><strong style="color: var(--indigo);">Regulatory Rationale:</strong> ${h.caseObj.rationale}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      els.reviewAccordion.querySelectorAll('.acc-head').forEach(btn => {
+        btn.addEventListener('click', () => btn.parentElement.classList.toggle('open'));
+      });
+    }
+
+    /* ==========================================================================
+       EVENT LISTENERS
+       ========================================================================== */
+    document.querySelectorAll('.start-tier-btn').forEach(btn => {
+      btn.addEventListener('click', () => startTier(btn.dataset.tier));
+    });
+
+    els.riskGroup.addEventListener('click', e => {
+      const btn = e.target.closest('.risk-btn');
+      if (!btn || state.submitted) return;
+      state.selectedRisk = btn.dataset.risk;
+      els.riskGroup.querySelectorAll('.risk-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      updateSubmitState();
+    });
+
+    els.actionGroup.addEventListener('click', e => {
+      const btn = e.target.closest('.action-btn');
+      if (!btn || state.submitted) return;
+      state.selectedAction = btn.dataset.action;
+      els.actionGroup.querySelectorAll('.action-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      updateSubmitState();
+    });
+
+    els.submitBtn.addEventListener('click', submitEvaluation);
+    els.nextCaseBtn.addEventListener('click', nextCase);
+
+    // Header brand click with in-app modal confirmation if mid-session
+    const handleBrandClick = () => {
+      if (els.study.classList.contains('active')) {
+        els.confirmModal.classList.add('open');
+      } else {
+        resetToHome();
+      }
+    };
+
+    els.brandHomeBtn.addEventListener('click', handleBrandClick);
+    els.brandHomeBtn.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        handleBrandClick();
+      }
+    });
+
+    els.modalCancelBtn.addEventListener('click', () => els.confirmModal.classList.remove('open'));
+    els.modalConfirmBtn.addEventListener('click', resetToHome);
+    els.confirmModal.addEventListener('click', e => {
+      if (e.target === els.confirmModal) els.confirmModal.classList.remove('open');
+    });
+
+    els.retryTierBtn.addEventListener('click', () => startTier(state.tier));
+    els.tryAnotherBtn.addEventListener('click', resetToHome);
+    els.returnHomeBtn.addEventListener('click', resetToHome);
+
+    /* ==========================================================================
+       DARK / LIGHT MODE TOGGLE & PERSISTENCE
+       ========================================================================== */
+    const themeToggleBtn = $('themeToggleBtn');
+    const themeIcon = $('themeIcon');
+    const themeLabel = $('themeLabel');
+
+    const MOON_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+    const SUN_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+
+    function applyTheme(theme) {
+      if (theme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        themeIcon.innerHTML = SUN_SVG;
+        themeLabel.textContent = 'Light';
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+        themeIcon.innerHTML = MOON_SVG;
+        themeLabel.textContent = 'Dark';
+      }
+      try {
+        localStorage.setItem('sarvaxa_theme', theme);
+      } catch (e) {}
+    }
+
+    // Initialize theme (Light Mode default)
+    let savedTheme = 'light';
+    try {
+      savedTheme = localStorage.getItem('sarvaxa_theme') || 'light';
+    } catch (e) {}
+    applyTheme(savedTheme);
+
+    themeToggleBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      applyTheme(isDark ? 'light' : 'dark');
+    });
+  </script>
+</body>
+</html>
